@@ -1,0 +1,169 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #7cc8f0; }
+    #s8-world, #s8-girl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s8-world svg, #s8-girl svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1080" data-height="1920">
+    <div id="s8-world">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="s8-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3f9ae0" />
+            <stop offset="0.45" stop-color="#a8ddf7" />
+            <stop offset="0.56" stop-color="#fff2c8" />
+          </linearGradient>
+          <linearGradient id="s8-gold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe36b" />
+            <stop offset="1" stop-color="#d49a14" />
+          </linearGradient>
+          <linearGradient id="s8-sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4fc3d0" />
+            <stop offset="1" stop-color="#1a7fa0" />
+          </linearGradient>
+          <linearGradient id="s8-cerrado" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8b86a" />
+            <stop offset="1" stop-color="#b9783a" />
+          </linearGradient>
+        </defs>
+        <rect x="-300" y="-300" width="2400" height="1500" fill="url(#s8-sky)" />
+        <g fill="#ffffff" opacity="0.9">
+          <ellipse cx="180" cy="620" rx="110" ry="30" /><ellipse cx="230" cy="600" rx="70" ry="36" />
+          <ellipse cx="1300" cy="560" rx="130" ry="32" /><ellipse cx="1350" cy="536" rx="70" ry="38" />
+        </g>
+        <!-- Rio (left part of the world) -->
+        <path d="M -200 1010 Q -110 700 30 690 Q 150 700 210 1010 Z" fill="#6f8a9a" />
+        <path d="M 160 1010 Q 230 870 310 870 Q 380 880 410 1010 Z" fill="#7d96a4" />
+        <path d="M 420 1010 Q 560 900 620 830 Q 660 790 690 760 Q 720 790 760 860 Q 860 960 1000 1010 Z" fill="#3f7a58" />
+        <g fill="#f6f0e8"><rect x="684" y="690" width="12" height="70" /><rect x="650" y="700" width="80" height="8" /><circle cx="690" cy="682" r="9" /></g>
+        <rect x="-300" y="1000" width="2400" height="900" fill="url(#s8-sea)" />
+        <g id="s8-city"></g>
+        <path d="M -300 1300 Q 400 1230 1060 1290 Q 1500 1330 2100 1290 L 2100 2000 L -300 2000 Z" fill="#ffd9a0" />
+        <!-- Brasilia (far right of the world) -->
+        <path d="M 1060 1012 Q 1140 900 1280 884 L 1820 876 Q 1940 900 2060 1012 Z" fill="url(#s8-cerrado)" />
+        <g id="s8-brasilia" transform="translate(0 -124)">
+          <rect x="1180" y="1010" width="420" height="22" fill="#e8e8f0" />
+          <rect x="1350" y="780" width="34" height="230" fill="#f4f4fa" /><rect x="1396" y="780" width="34" height="230" fill="#e2e2ec" />
+          <path d="M 1220 1010 Q 1260 950 1300 1010 Z" fill="#f4f4fa" />
+          <path d="M 1480 960 Q 1520 1010 1560 960 Z" fill="#f4f4fa" />
+          <path d="M 1470 960 h 100" stroke="#e2e2ec" stroke-width="6" />
+          <text x="1390" y="1080" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="40" fill="#5a3a1a">BRASÍLIA</text>
+        </g>
+        <path id="s8-trail" d="M 560 610 Q 980 360 1390 740" stroke="#ffffff" stroke-width="8" stroke-dasharray="6 20" stroke-linecap="round" fill="none" opacity="0" />
+        <!-- the CAPITAL crown -->
+        <g id="s8-crownX"><g id="s8-crownY"><g id="s8-crown">
+          <path d="M 470 640 L 484 560 L 520 600 L 560 530 L 600 600 L 636 560 L 650 640 Z" fill="url(#s8-gold)" />
+          <rect x="462" y="630" width="196" height="36" rx="8" fill="url(#s8-gold)" />
+          <text x="560" y="660" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="30" fill="#7a4a10">CAPITAL</text>
+          <circle cx="560" cy="584" r="10" fill="#e8322b" />
+        </g></g></g>
+        <!-- the tiara: Cidade Maravilhosa -->
+        <g id="s8-tiara" opacity="0">
+          <path d="M 330 650 Q 560 520 790 650 L 770 676 Q 560 580 350 676 Z" fill="url(#s8-gold)" />
+          <g fill="#bff4ff"><circle cx="560" cy="584" r="18" /><circle cx="460" cy="606" r="11" /><circle cx="660" cy="606" r="11" /><circle cx="390" cy="634" r="8" /><circle cx="730" cy="634" r="8" /></g>
+          <rect x="260" y="690" width="600" height="70" rx="35" fill="#ff3a7a" />
+          <text x="560" y="740" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="38" fill="#ffffff">CIDADE MARAVILHOSA</text>
+        </g>
+        <g id="s8-spark" fill="#fff8c4" opacity="0">
+          <path d="M 300 560 l 10 30 l 30 10 l -30 10 l -10 30 l -10 -30 l -30 -10 l 30 -10 Z" />
+          <path d="M 820 540 l 8 24 l 24 8 l -24 8 l -8 24 l -8 -24 l -24 -8 l 24 -8 Z" />
+          <path d="M 860 780 l 8 24 l 24 8 l -24 8 l -8 24 l -8 -24 l -24 -8 l 24 -8 Z" />
+        </g>
+      </svg>
+    </div>
+    <!-- the indignant carioca -->
+    <div id="s8-girl">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s8-g">
+          <!-- legs and chinelos -->
+          <rect x="190" y="1300" width="44" height="200" rx="20" fill="#b97a4e" />
+          <rect x="262" y="1300" width="44" height="200" rx="20" fill="#b97a4e" />
+          <ellipse cx="210" cy="1510" rx="44" ry="14" fill="#1d9a4a" /><ellipse cx="286" cy="1510" rx="44" ry="14" fill="#ffd400" />
+          <path d="M 198 1504 l 12 -14 l 12 14 M 274 1504 l 12 -14 l 12 14" stroke="#1a1a1a" stroke-width="5" fill="none" />
+          <!-- body -->
+          <path d="M 170 1060 Q 248 1030 326 1060 L 340 1310 L 156 1310 Z" fill="#ff7a3a" />
+          <path d="M 156 1220 h 184 v 90 h -184 Z" fill="#2a6fdb" />
+          <g id="s8-armL"><path d="M 176 1080 Q 110 1160 160 1230" stroke="#b97a4e" stroke-width="34" stroke-linecap="round" fill="none" /></g>
+          <g id="s8-armR"><path d="M 320 1080 Q 386 1160 336 1230" stroke="#b97a4e" stroke-width="34" stroke-linecap="round" fill="none" /></g>
+          <g id="s8-head">
+            <!-- curls -->
+            <g fill="#2a1a10"><circle cx="190" cy="880" r="60" /><circle cx="306" cy="880" r="60" /><circle cx="248" cy="830" r="70" /><circle cx="170" cy="960" r="50" /><circle cx="326" cy="960" r="50" /></g>
+            <ellipse cx="248" cy="940" rx="92" ry="104" fill="#b97a4e" />
+            <g id="s8-shades"><rect x="176" y="850" width="62" height="34" rx="14" fill="#1a1a1a" /><rect x="258" y="850" width="62" height="34" rx="14" fill="#1a1a1a" /><rect x="236" y="860" width="24" height="6" fill="#1a1a1a" /></g>
+            <g id="s8-eyes"><ellipse cx="214" cy="932" rx="20" ry="24" fill="#fff" /><ellipse cx="282" cy="932" rx="20" ry="24" fill="#fff" />
+              <circle id="s8-pupL" cx="218" cy="926" r="10" fill="#1a1010" /><circle id="s8-pupR" cx="286" cy="926" r="10" fill="#1a1010" /></g>
+            <path id="s8-brL" d="M 190 896 Q 214 888 236 898" stroke="#2a1a10" stroke-width="8" stroke-linecap="round" fill="none" />
+            <path id="s8-brR" d="M 260 898 Q 282 888 306 896" stroke="#2a1a10" stroke-width="8" stroke-linecap="round" fill="none" />
+            <path id="s8-mSmile" d="M 222 990 Q 248 1012 274 990" stroke="#7a1a20" stroke-width="8" stroke-linecap="round" fill="none" />
+            <ellipse id="s8-mO" cx="248" cy="998" rx="16" ry="20" fill="#7a1a20" opacity="0" />
+            <path id="s8-mMad" d="M 222 1004 Q 248 984 274 1004" stroke="#7a1a20" stroke-width="8" stroke-linecap="round" fill="none" opacity="0" />
+            <g id="s8-steam" fill="#ffffff" opacity="0"><circle cx="150" cy="800" r="22" /><circle cx="128" cy="770" r="16" /><circle cx="350" cy="800" r="22" /><circle cx="372" cy="770" r="16" /></g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      let seed = 1960;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const ns = "http://www.w3.org/2000/svg";
+      const city = document.getElementById("s8-city");
+      let x = -280;
+      while (x < 1050) {
+        const w = 40 + rnd() * 60, h = 50 + rnd() * 160;
+        const r = document.createElementNS(ns, "rect");
+        r.setAttribute("x", x); r.setAttribute("y", 1290 - h); r.setAttribute("width", w); r.setAttribute("height", h + 20);
+        r.setAttribute("fill", ["#f4ece0", "#e8d6c0", "#d6e4ec", "#f2dcd0"][Math.floor(rnd() * 4)]);
+        city.appendChild(r);
+        x += w + 6;
+      }
+    })();
+    const tl = gsap.timeline({ paused: true });
+    // camera: Rio, then pan to Brasilia following the crown, then back
+    tl.fromTo("#s8-world", { x: 0, scale: 1.08, transformOrigin: "540px 900px" }, { x: 0, scale: 1.0, duration: 2.0, ease: "power1.out" }, 0);
+    tl.to("#s8-world", { x: -640, duration: 1.3, ease: "power2.inOut" }, 2.1);
+    tl.to("#s8-world", { x: 0, duration: 0.8, ease: "power3.inOut" }, 4.0);
+    tl.to("#s8-world", { scale: 1.06, duration: 2.7, ease: "sine.inOut" }, 4.8);
+    // the carioca pops in, relaxed
+    tl.fromTo("#s8-g", { y: 700 }, { y: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.2);
+    tl.fromTo("#s8-crown", { rotation: -4, svgOrigin: "560 600" }, { rotation: 4, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+    // the crown flies off to Brasilia
+    tl.to("#s8-crown", { y: -40, duration: 0.25, ease: "power2.out" }, 1.95);
+    tl.fromTo("#s8-trail", { opacity: 0, strokeDashoffset: 400 }, { opacity: 0.9, strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, 2.2);
+    tl.fromTo("#s8-crownX", { x: 0 }, { x: 830, duration: 1.2, ease: "power1.inOut" }, 2.2);
+    tl.fromTo("#s8-crownY", { y: 0 }, { y: -200, duration: 0.6, ease: "power1.out" }, 2.2);
+    tl.to("#s8-crownY", { y: 184, duration: 0.6, ease: "power1.in" }, 2.8);
+    tl.to("#s8-crown", { rotation: 360, duration: 1.2, ease: "power1.inOut" }, 2.2);
+    // she reacts: shock, then indignation
+    tl.to("#s8-pupL, #s8-pupR", { x: 30, y: -16, duration: 0.25, ease: "power2.out" }, 2.2);
+    tl.set("#s8-mSmile", { opacity: 0 }, 2.25);
+    tl.set("#s8-mO", { opacity: 1 }, 2.25);
+    tl.to("#s8-eyes", { scale: 1.2, svgOrigin: "248 932", duration: 0.18, ease: "back.out(3)" }, 2.25);
+    tl.to("#s8-head", { y: -20, duration: 0.15, ease: "power2.out" }, 2.25);
+    tl.to("#s8-head", { y: 0, duration: 0.3, ease: "power2.in" }, 2.45);
+    tl.set("#s8-mO", { opacity: 0 }, 3.4);
+    tl.set("#s8-mMad", { opacity: 1 }, 3.4);
+    tl.to("#s8-brL", { rotation: 18, svgOrigin: "214 896", duration: 0.2, ease: "back.out(3)" }, 3.4);
+    tl.to("#s8-brR", { rotation: -18, svgOrigin: "282 896", duration: 0.2, ease: "back.out(3)" }, 3.4);
+    tl.to("#s8-eyes", { scaleY: 0.75, duration: 0.2 }, 3.4);
+    tl.fromTo("#s8-steam", { opacity: 0, y: 0 }, { opacity: 1, y: -50, duration: 0.6, ease: "power2.out" }, 3.5);
+    tl.to("#s8-steam", { opacity: 0, duration: 0.3 }, 4.2);
+    tl.fromTo("#s8-armL", { rotation: 0, svgOrigin: "176 1080" }, { rotation: 10, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 3 }, 3.5);
+    tl.fromTo("#s8-head", { rotation: 0, svgOrigin: "248 1040" }, { rotation: -8, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 5 }, 3.5);
+    // "but never lost the crown of Cidade Maravilhosa"
+    tl.fromTo("#s8-tiara", { opacity: 0, y: -500, scale: 1.3, svgOrigin: "560 650" }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.8)" }, 4.6);
+    tl.fromTo("#s8-spark", { opacity: 0, scale: 0.4, svgOrigin: "560 650" }, { opacity: 1, scale: 1.1, duration: 0.3, ease: "back.out(3)" }, 4.9);
+    tl.to("#s8-spark", { opacity: 0, rotation: 15, duration: 0.6, ease: "power2.in" }, 5.6);
+    tl.set("#s8-mMad", { opacity: 0 }, 4.9);
+    tl.set("#s8-mSmile", { opacity: 1 }, 4.9);
+    tl.to("#s8-brL, #s8-brR", { rotation: 0, duration: 0.25 }, 4.9);
+    tl.to("#s8-eyes", { scale: 1, duration: 0.2 }, 4.9);
+    tl.to("#s8-pupL, #s8-pupR", { x: 0, y: 0, duration: 0.25 }, 4.9);
+    // sunglasses drop: smug
+    tl.to("#s8-shades", { y: 66, duration: 0.3, ease: "bounce.out" }, 5.5);
+    tl.to("#s8-mSmile", { scaleX: 1.3, svgOrigin: "248 1000", duration: 0.2, ease: "back.out(3)" }, 5.6);
+    tl.to("#s8-head", { rotation: 6, duration: 0.4, ease: "power2.out" }, 5.7);
+    window.__timelines["s8"] = tl;
+  </script>
+</template>

@@ -1,0 +1,1831 @@
+[
+ {
+  "scene": "s1",
+  "words": [
+   {
+    "id": "w0",
+    "text": "Essa",
+    "start": 0.25,
+    "end": 0.524,
+    "key": false
+   },
+   {
+    "id": "w1",
+    "text": "cidade",
+    "start": 0.525,
+    "end": 0.936,
+    "key": false
+   },
+   {
+    "id": "w2",
+    "text": "tem",
+    "start": 0.936,
+    "end": 1.073,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s1",
+  "words": [
+   {
+    "id": "w3",
+    "text": "um",
+    "start": 1.073,
+    "end": 1.21,
+    "key": false
+   },
+   {
+    "id": "w4",
+    "text": "nome",
+    "start": 1.211,
+    "end": 1.485,
+    "key": false
+   },
+   {
+    "id": "w5",
+    "text": "que",
+    "start": 1.485,
+    "end": 1.622,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s1",
+  "words": [
+   {
+    "id": "w6",
+    "text": "é,",
+    "start": 1.622,
+    "end": 1.759,
+    "key": false
+   },
+   {
+    "id": "w7",
+    "text": "literalmente,",
+    "start": 1.759,
+    "end": 2.445,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s1",
+  "words": [
+   {
+    "id": "w8",
+    "text": "um",
+    "start": 2.446,
+    "end": 2.583,
+    "key": false
+   },
+   {
+    "id": "w9",
+    "text": "ERRO.",
+    "start": 2.583,
+    "end": 2.857,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s1",
+  "words": [
+   {
+    "id": "w10",
+    "text": "E",
+    "start": 2.857,
+    "end": 3.351,
+    "key": false
+   },
+   {
+    "id": "w11",
+    "text": "a",
+    "start": 3.351,
+    "end": 3.488,
+    "key": false
+   },
+   {
+    "id": "w12",
+    "text": "história",
+    "start": 3.488,
+    "end": 3.9,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s1",
+  "words": [
+   {
+    "id": "w13",
+    "text": "dela",
+    "start": 3.9,
+    "end": 4.174,
+    "key": false
+   },
+   {
+    "id": "w14",
+    "text": "é",
+    "start": 4.174,
+    "end": 4.311,
+    "key": false
+   },
+   {
+    "id": "w15",
+    "text": "muito",
+    "start": 4.312,
+    "end": 4.586,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s1",
+  "words": [
+   {
+    "id": "w16",
+    "text": "mais",
+    "start": 4.586,
+    "end": 4.723,
+    "key": false
+   },
+   {
+    "id": "w17",
+    "text": "louca",
+    "start": 4.723,
+    "end": 4.998,
+    "key": true
+   },
+   {
+    "id": "w18",
+    "text": "do",
+    "start": 4.998,
+    "end": 5.135,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s1",
+  "words": [
+   {
+    "id": "w19",
+    "text": "que",
+    "start": 5.135,
+    "end": 5.272,
+    "key": false
+   },
+   {
+    "id": "w20",
+    "text": "você",
+    "start": 5.272,
+    "end": 5.546,
+    "key": false
+   },
+   {
+    "id": "w21",
+    "text": "imagina.",
+    "start": 5.547,
+    "end": 6.095,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s2",
+  "words": [
+   {
+    "id": "w22",
+    "text": "Em",
+    "start": 6.4,
+    "end": 6.544,
+    "key": false
+   },
+   {
+    "id": "w23",
+    "text": "janeiro",
+    "start": 6.544,
+    "end": 6.977,
+    "key": true
+   },
+   {
+    "id": "w24",
+    "text": "de",
+    "start": 6.978,
+    "end": 7.122,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s2",
+  "words": [
+   {
+    "id": "w25",
+    "text": "1502,",
+    "start": 7.122,
+    "end": 7.988,
+    "key": true
+   },
+   {
+    "id": "w26",
+    "text": "navegadores",
+    "start": 7.988,
+    "end": 8.71,
+    "key": false
+   },
+   {
+    "id": "w27",
+    "text": "portugueses",
+    "start": 8.71,
+    "end": 9.287,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s2",
+  "words": [
+   {
+    "id": "w28",
+    "text": "chegaram",
+    "start": 9.287,
+    "end": 9.72,
+    "key": false
+   },
+   {
+    "id": "w29",
+    "text": "aqui",
+    "start": 9.72,
+    "end": 10.009,
+    "key": false
+   },
+   {
+    "id": "w30",
+    "text": "e",
+    "start": 10.009,
+    "end": 10.153,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s2",
+  "words": [
+   {
+    "id": "w31",
+    "text": "acharam",
+    "start": 10.153,
+    "end": 10.586,
+    "key": false
+   },
+   {
+    "id": "w32",
+    "text": "que",
+    "start": 10.586,
+    "end": 10.731,
+    "key": false
+   },
+   {
+    "id": "w33",
+    "text": "essa",
+    "start": 10.731,
+    "end": 11.019,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s2",
+  "words": [
+   {
+    "id": "w34",
+    "text": "baía",
+    "start": 11.02,
+    "end": 11.164,
+    "key": false
+   },
+   {
+    "id": "w35",
+    "text": "enorme",
+    "start": 11.164,
+    "end": 11.597,
+    "key": false
+   },
+   {
+    "id": "w36",
+    "text": "era",
+    "start": 11.597,
+    "end": 11.885,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s2",
+  "words": [
+   {
+    "id": "w37",
+    "text": "a",
+    "start": 11.886,
+    "end": 12.03,
+    "key": false
+   },
+   {
+    "id": "w38",
+    "text": "foz",
+    "start": 12.03,
+    "end": 12.174,
+    "key": false
+   },
+   {
+    "id": "w39",
+    "text": "de",
+    "start": 12.174,
+    "end": 12.689,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s2",
+  "words": [
+   {
+    "id": "w40",
+    "text": "um",
+    "start": 12.689,
+    "end": 12.833,
+    "key": false
+   },
+   {
+    "id": "w41",
+    "text": "rio.",
+    "start": 12.833,
+    "end": 12.977,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s2",
+  "words": [
+   {
+    "id": "w42",
+    "text": "Então",
+    "start": 12.977,
+    "end": 13.266,
+    "key": false
+   },
+   {
+    "id": "w43",
+    "text": "batizaram",
+    "start": 13.266,
+    "end": 14.028,
+    "key": false
+   },
+   {
+    "id": "w44",
+    "text": "de...",
+    "start": 14.028,
+    "end": 14.172,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s2",
+  "words": [
+   {
+    "id": "w45",
+    "text": "Rio",
+    "start": 14.173,
+    "end": 14.317,
+    "key": true
+   },
+   {
+    "id": "w46",
+    "text": "de",
+    "start": 14.317,
+    "end": 14.461,
+    "key": false
+   },
+   {
+    "id": "w47",
+    "text": "Janeiro.",
+    "start": 14.461,
+    "end": 15.139,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s2",
+  "words": [
+   {
+    "id": "w48",
+    "text": "Só",
+    "start": 15.139,
+    "end": 15.283,
+    "key": false
+   },
+   {
+    "id": "w49",
+    "text": "que",
+    "start": 15.283,
+    "end": 15.427,
+    "key": false
+   },
+   {
+    "id": "w50",
+    "text": "não",
+    "start": 15.428,
+    "end": 15.572,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s2",
+  "words": [
+   {
+    "id": "w51",
+    "text": "tem",
+    "start": 15.572,
+    "end": 15.716,
+    "key": false
+   },
+   {
+    "id": "w52",
+    "text": "rio",
+    "start": 15.716,
+    "end": 15.861,
+    "key": true
+   },
+   {
+    "id": "w53",
+    "text": "nenhum.",
+    "start": 15.861,
+    "end": 16.149,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s3",
+  "words": [
+   {
+    "id": "w54",
+    "text": "Antes",
+    "start": 16.5,
+    "end": 16.823,
+    "key": false
+   },
+   {
+    "id": "w55",
+    "text": "de",
+    "start": 16.823,
+    "end": 16.985,
+    "key": false
+   },
+   {
+    "id": "w56",
+    "text": "virar",
+    "start": 16.985,
+    "end": 17.308,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s3",
+  "words": [
+   {
+    "id": "w57",
+    "text": "cidade,",
+    "start": 17.308,
+    "end": 17.793,
+    "key": false
+   },
+   {
+    "id": "w58",
+    "text": "o",
+    "start": 17.793,
+    "end": 17.954,
+    "key": false
+   },
+   {
+    "id": "w59",
+    "text": "Rio",
+    "start": 17.954,
+    "end": 18.116,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s3",
+  "words": [
+   {
+    "id": "w60",
+    "text": "quase",
+    "start": 18.116,
+    "end": 18.439,
+    "key": false
+   },
+   {
+    "id": "w61",
+    "text": "foi",
+    "start": 18.439,
+    "end": 18.601,
+    "key": false
+   },
+   {
+    "id": "w62",
+    "text": "FRANCÊS.",
+    "start": 18.601,
+    "end": 18.924,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s3",
+  "words": [
+   {
+    "id": "w63",
+    "text": "Eles",
+    "start": 18.924,
+    "end": 19.585,
+    "key": false
+   },
+   {
+    "id": "w64",
+    "text": "se",
+    "start": 19.585,
+    "end": 19.746,
+    "key": false
+   },
+   {
+    "id": "w65",
+    "text": "instalaram",
+    "start": 19.747,
+    "end": 20.393,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s3",
+  "words": [
+   {
+    "id": "w66",
+    "text": "aqui",
+    "start": 20.393,
+    "end": 20.716,
+    "key": false
+   },
+   {
+    "id": "w67",
+    "text": "em",
+    "start": 20.716,
+    "end": 20.878,
+    "key": false
+   },
+   {
+    "id": "w68",
+    "text": "1555,",
+    "start": 20.878,
+    "end": 22.17,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s3",
+  "words": [
+   {
+    "id": "w69",
+    "text": "e",
+    "start": 22.171,
+    "end": 22.332,
+    "key": false
+   },
+   {
+    "id": "w70",
+    "text": "os",
+    "start": 22.332,
+    "end": 22.624,
+    "key": false
+   },
+   {
+    "id": "w71",
+    "text": "portugueses",
+    "start": 22.625,
+    "end": 23.271,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s3",
+  "words": [
+   {
+    "id": "w72",
+    "text": "precisaram",
+    "start": 23.271,
+    "end": 23.917,
+    "key": false
+   },
+   {
+    "id": "w73",
+    "text": "de",
+    "start": 23.917,
+    "end": 24.079,
+    "key": false
+   },
+   {
+    "id": "w74",
+    "text": "anos",
+    "start": 24.079,
+    "end": 24.402,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s3",
+  "words": [
+   {
+    "id": "w75",
+    "text": "de",
+    "start": 24.402,
+    "end": 24.563,
+    "key": false
+   },
+   {
+    "id": "w76",
+    "text": "batalha",
+    "start": 24.564,
+    "end": 25.048,
+    "key": true
+   },
+   {
+    "id": "w77",
+    "text": "pra",
+    "start": 25.048,
+    "end": 25.21,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s3",
+  "words": [
+   {
+    "id": "w78",
+    "text": "expulsar.",
+    "start": 25.21,
+    "end": 25.695,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s4",
+  "words": [
+   {
+    "id": "w79",
+    "text": "Em",
+    "start": 26.0,
+    "end": 26.164,
+    "key": false
+   },
+   {
+    "id": "w80",
+    "text": "1º",
+    "start": 26.165,
+    "end": 26.658,
+    "key": false
+   },
+   {
+    "id": "w81",
+    "text": "de",
+    "start": 26.658,
+    "end": 26.823,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s4",
+  "words": [
+   {
+    "id": "w82",
+    "text": "março",
+    "start": 26.823,
+    "end": 27.152,
+    "key": false
+   },
+   {
+    "id": "w83",
+    "text": "de",
+    "start": 27.152,
+    "end": 27.316,
+    "key": false
+   },
+   {
+    "id": "w84",
+    "text": "1565,",
+    "start": 27.316,
+    "end": 28.633,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s4",
+  "words": [
+   {
+    "id": "w85",
+    "text": "Estácio",
+    "start": 28.633,
+    "end": 29.276,
+    "key": true
+   },
+   {
+    "id": "w86",
+    "text": "de",
+    "start": 29.276,
+    "end": 29.44,
+    "key": false
+   },
+   {
+    "id": "w87",
+    "text": "Sá",
+    "start": 29.441,
+    "end": 29.605,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s4",
+  "words": [
+   {
+    "id": "w88",
+    "text": "fundou",
+    "start": 29.605,
+    "end": 29.934,
+    "key": false
+   },
+   {
+    "id": "w89",
+    "text": "oficialmente",
+    "start": 29.934,
+    "end": 30.757,
+    "key": false
+   },
+   {
+    "id": "w90",
+    "text": "a",
+    "start": 30.757,
+    "end": 30.921,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s4",
+  "words": [
+   {
+    "id": "w91",
+    "text": "cidade,",
+    "start": 30.922,
+    "end": 31.638,
+    "key": false
+   },
+   {
+    "id": "w92",
+    "text": "aos",
+    "start": 31.638,
+    "end": 31.803,
+    "key": false
+   },
+   {
+    "id": "w93",
+    "text": "pés",
+    "start": 31.803,
+    "end": 31.967,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s4",
+  "words": [
+   {
+    "id": "w94",
+    "text": "do",
+    "start": 31.967,
+    "end": 32.132,
+    "key": false
+   },
+   {
+    "id": "w95",
+    "text": "Pão",
+    "start": 32.132,
+    "end": 32.296,
+    "key": true
+   },
+   {
+    "id": "w96",
+    "text": "de",
+    "start": 32.297,
+    "end": 32.461,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s4",
+  "words": [
+   {
+    "id": "w97",
+    "text": "Açúcar.",
+    "start": 32.461,
+    "end": 32.955,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w98",
+    "text": "Em",
+    "start": 33.3,
+    "end": 33.452,
+    "key": false
+   },
+   {
+    "id": "w99",
+    "text": "1808,",
+    "start": 33.452,
+    "end": 34.213,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w100",
+    "text": "fugindo",
+    "start": 34.213,
+    "end": 34.669,
+    "key": false
+   },
+   {
+    "id": "w101",
+    "text": "de",
+    "start": 34.669,
+    "end": 34.821,
+    "key": false
+   },
+   {
+    "id": "w102",
+    "text": "Napoleão,",
+    "start": 34.821,
+    "end": 35.277,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w103",
+    "text": "a",
+    "start": 35.278,
+    "end": 35.429,
+    "key": false
+   },
+   {
+    "id": "w104",
+    "text": "família",
+    "start": 35.43,
+    "end": 35.886,
+    "key": false
+   },
+   {
+    "id": "w105",
+    "text": "real",
+    "start": 35.886,
+    "end": 36.038,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w106",
+    "text": "portuguesa",
+    "start": 36.038,
+    "end": 36.646,
+    "key": false
+   },
+   {
+    "id": "w107",
+    "text": "inteira",
+    "start": 36.646,
+    "end": 37.103,
+    "key": false
+   },
+   {
+    "id": "w108",
+    "text": "se",
+    "start": 37.103,
+    "end": 37.255,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w109",
+    "text": "mudou",
+    "start": 37.255,
+    "end": 37.559,
+    "key": false
+   },
+   {
+    "id": "w110",
+    "text": "pra",
+    "start": 37.559,
+    "end": 37.711,
+    "key": false
+   },
+   {
+    "id": "w111",
+    "text": "cá.",
+    "start": 37.711,
+    "end": 37.863,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w112",
+    "text": "E",
+    "start": 37.863,
+    "end": 38.015,
+    "key": false
+   },
+   {
+    "id": "w113",
+    "text": "o",
+    "start": 38.015,
+    "end": 38.167,
+    "key": false
+   },
+   {
+    "id": "w114",
+    "text": "Rio",
+    "start": 38.168,
+    "end": 38.319,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w115",
+    "text": "virou",
+    "start": 38.32,
+    "end": 39.062,
+    "key": false
+   },
+   {
+    "id": "w116",
+    "text": "a",
+    "start": 39.062,
+    "end": 39.214,
+    "key": false
+   },
+   {
+    "id": "w117",
+    "text": "ÚNICA",
+    "start": 39.214,
+    "end": 39.67,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w118",
+    "text": "cidade",
+    "start": 39.671,
+    "end": 40.127,
+    "key": false
+   },
+   {
+    "id": "w119",
+    "text": "da",
+    "start": 40.127,
+    "end": 40.279,
+    "key": false
+   },
+   {
+    "id": "w120",
+    "text": "história",
+    "start": 40.279,
+    "end": 40.735,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w121",
+    "text": "a",
+    "start": 40.735,
+    "end": 40.887,
+    "key": false
+   },
+   {
+    "id": "w122",
+    "text": "ser",
+    "start": 40.887,
+    "end": 41.039,
+    "key": false
+   },
+   {
+    "id": "w123",
+    "text": "capital",
+    "start": 41.04,
+    "end": 41.496,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w124",
+    "text": "de",
+    "start": 41.496,
+    "end": 41.648,
+    "key": false
+   },
+   {
+    "id": "w125",
+    "text": "um",
+    "start": 41.648,
+    "end": 41.8,
+    "key": false
+   },
+   {
+    "id": "w126",
+    "text": "império",
+    "start": 41.8,
+    "end": 42.256,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w127",
+    "text": "europeu",
+    "start": 42.256,
+    "end": 42.713,
+    "key": false
+   },
+   {
+    "id": "w128",
+    "text": "fora",
+    "start": 42.713,
+    "end": 43.017,
+    "key": false
+   },
+   {
+    "id": "w129",
+    "text": "da",
+    "start": 43.017,
+    "end": 43.169,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s5",
+  "words": [
+   {
+    "id": "w130",
+    "text": "Europa.",
+    "start": 43.169,
+    "end": 43.625,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s6",
+  "words": [
+   {
+    "id": "w131",
+    "text": "Depois",
+    "start": 43.9,
+    "end": 44.203,
+    "key": false
+   },
+   {
+    "id": "w132",
+    "text": "o",
+    "start": 44.204,
+    "end": 44.355,
+    "key": false
+   },
+   {
+    "id": "w133",
+    "text": "Rio",
+    "start": 44.355,
+    "end": 44.507,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s6",
+  "words": [
+   {
+    "id": "w134",
+    "text": "foi",
+    "start": 44.507,
+    "end": 44.659,
+    "key": false
+   },
+   {
+    "id": "w135",
+    "text": "capital",
+    "start": 44.659,
+    "end": 45.114,
+    "key": false
+   },
+   {
+    "id": "w136",
+    "text": "do",
+    "start": 45.114,
+    "end": 45.265,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s6",
+  "words": [
+   {
+    "id": "w137",
+    "text": "Império",
+    "start": 45.266,
+    "end": 45.721,
+    "key": true
+   },
+   {
+    "id": "w138",
+    "text": "do",
+    "start": 45.721,
+    "end": 45.872,
+    "key": false
+   },
+   {
+    "id": "w139",
+    "text": "Brasil...",
+    "start": 45.872,
+    "end": 46.493,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s6",
+  "words": [
+   {
+    "id": "w140",
+    "text": "e",
+    "start": 46.493,
+    "end": 46.644,
+    "key": false
+   },
+   {
+    "id": "w141",
+    "text": "da",
+    "start": 46.645,
+    "end": 46.796,
+    "key": false
+   },
+   {
+    "id": "w142",
+    "text": "República,",
+    "start": 46.796,
+    "end": 47.403,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s6",
+  "words": [
+   {
+    "id": "w143",
+    "text": "proclamada",
+    "start": 47.403,
+    "end": 48.01,
+    "key": false
+   },
+   {
+    "id": "w144",
+    "text": "aqui",
+    "start": 48.01,
+    "end": 48.313,
+    "key": false
+   },
+   {
+    "id": "w145",
+    "text": "em",
+    "start": 48.314,
+    "end": 48.465,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s6",
+  "words": [
+   {
+    "id": "w146",
+    "text": "1889.",
+    "start": 48.465,
+    "end": 49.831,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s7",
+  "words": [
+   {
+    "id": "w147",
+    "text": "Em",
+    "start": 50.2,
+    "end": 50.359,
+    "key": false
+   },
+   {
+    "id": "w148",
+    "text": "1931,",
+    "start": 50.359,
+    "end": 51.788,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s7",
+  "words": [
+   {
+    "id": "w149",
+    "text": "nascia",
+    "start": 51.788,
+    "end": 52.105,
+    "key": false
+   },
+   {
+    "id": "w150",
+    "text": "o",
+    "start": 52.105,
+    "end": 52.264,
+    "key": false
+   },
+   {
+    "id": "w151",
+    "text": "símbolo",
+    "start": 52.264,
+    "end": 52.74,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s7",
+  "words": [
+   {
+    "id": "w152",
+    "text": "mais",
+    "start": 52.74,
+    "end": 52.899,
+    "key": false
+   },
+   {
+    "id": "w153",
+    "text": "famoso",
+    "start": 52.899,
+    "end": 53.375,
+    "key": false
+   },
+   {
+    "id": "w154",
+    "text": "do",
+    "start": 53.376,
+    "end": 53.534,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s7",
+  "words": [
+   {
+    "id": "w155",
+    "text": "Brasil:",
+    "start": 53.534,
+    "end": 54.188,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s7",
+  "words": [
+   {
+    "id": "w156",
+    "text": "o",
+    "start": 54.188,
+    "end": 54.346,
+    "key": false
+   },
+   {
+    "id": "w157",
+    "text": "Cristo",
+    "start": 54.347,
+    "end": 54.664,
+    "key": true
+   },
+   {
+    "id": "w158",
+    "text": "Redentor,",
+    "start": 54.664,
+    "end": 55.14,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s7",
+  "words": [
+   {
+    "id": "w159",
+    "text": "de",
+    "start": 55.14,
+    "end": 55.299,
+    "key": false
+   },
+   {
+    "id": "w160",
+    "text": "braços",
+    "start": 55.299,
+    "end": 55.616,
+    "key": false
+   },
+   {
+    "id": "w161",
+    "text": "abertos",
+    "start": 55.617,
+    "end": 56.093,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s7",
+  "words": [
+   {
+    "id": "w162",
+    "text": "pra",
+    "start": 56.093,
+    "end": 56.252,
+    "key": false
+   },
+   {
+    "id": "w163",
+    "text": "cidade.",
+    "start": 56.252,
+    "end": 56.728,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s8",
+  "words": [
+   {
+    "id": "w164",
+    "text": "Até",
+    "start": 57.1,
+    "end": 57.401,
+    "key": false
+   },
+   {
+    "id": "w165",
+    "text": "que",
+    "start": 57.401,
+    "end": 57.551,
+    "key": false
+   },
+   {
+    "id": "w166",
+    "text": "em",
+    "start": 57.551,
+    "end": 57.701,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s8",
+  "words": [
+   {
+    "id": "w167",
+    "text": "1960...",
+    "start": 57.702,
+    "end": 58.604,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s8",
+  "words": [
+   {
+    "id": "w168",
+    "text": "o",
+    "start": 58.604,
+    "end": 58.754,
+    "key": false
+   },
+   {
+    "id": "w169",
+    "text": "Rio",
+    "start": 58.754,
+    "end": 59.151,
+    "key": false
+   },
+   {
+    "id": "w170",
+    "text": "perdeu",
+    "start": 59.151,
+    "end": 59.451,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s8",
+  "words": [
+   {
+    "id": "w171",
+    "text": "o",
+    "start": 59.452,
+    "end": 59.602,
+    "key": false
+   },
+   {
+    "id": "w172",
+    "text": "título",
+    "start": 59.602,
+    "end": 60.053,
+    "key": false
+   },
+   {
+    "id": "w173",
+    "text": "de",
+    "start": 60.053,
+    "end": 60.203,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s8",
+  "words": [
+   {
+    "id": "w174",
+    "text": "capital",
+    "start": 60.204,
+    "end": 60.655,
+    "key": false
+   },
+   {
+    "id": "w175",
+    "text": "pra",
+    "start": 60.655,
+    "end": 60.805,
+    "key": false
+   },
+   {
+    "id": "w176",
+    "text": "Brasília.",
+    "start": 60.805,
+    "end": 61.256,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s8",
+  "words": [
+   {
+    "id": "w177",
+    "text": "Mas",
+    "start": 61.256,
+    "end": 61.67,
+    "key": false
+   },
+   {
+    "id": "w178",
+    "text": "nunca",
+    "start": 61.67,
+    "end": 61.971,
+    "key": false
+   },
+   {
+    "id": "w179",
+    "text": "perdeu",
+    "start": 61.971,
+    "end": 62.271,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s8",
+  "words": [
+   {
+    "id": "w180",
+    "text": "a",
+    "start": 62.272,
+    "end": 62.422,
+    "key": false
+   },
+   {
+    "id": "w181",
+    "text": "coroa",
+    "start": 62.422,
+    "end": 62.722,
+    "key": false
+   },
+   {
+    "id": "w182",
+    "text": "de",
+    "start": 62.723,
+    "end": 62.873,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s8",
+  "words": [
+   {
+    "id": "w183",
+    "text": "Cidade",
+    "start": 62.873,
+    "end": 63.324,
+    "key": true
+   },
+   {
+    "id": "w184",
+    "text": "Maravilhosa.",
+    "start": 63.324,
+    "end": 64.076,
+    "key": true
+   }
+  ]
+ },
+ {
+  "scene": "s9",
+  "words": [
+   {
+    "id": "w185",
+    "text": "Mas",
+    "start": 64.6,
+    "end": 64.773,
+    "key": false
+   },
+   {
+    "id": "w186",
+    "text": "existe",
+    "start": 64.773,
+    "end": 65.291,
+    "key": false
+   },
+   {
+    "id": "w187",
+    "text": "um",
+    "start": 65.291,
+    "end": 65.463,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s9",
+  "words": [
+   {
+    "id": "w188",
+    "text": "segredo",
+    "start": 65.464,
+    "end": 66.18,
+    "key": true
+   },
+   {
+    "id": "w189",
+    "text": "que",
+    "start": 66.181,
+    "end": 66.353,
+    "key": false
+   },
+   {
+    "id": "w190",
+    "text": "a",
+    "start": 66.353,
+    "end": 66.526,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s9",
+  "words": [
+   {
+    "id": "w191",
+    "text": "maioria",
+    "start": 66.526,
+    "end": 66.871,
+    "key": false
+   },
+   {
+    "id": "w192",
+    "text": "dos",
+    "start": 66.871,
+    "end": 67.044,
+    "key": false
+   },
+   {
+    "id": "w193",
+    "text": "cariocas",
+    "start": 67.044,
+    "end": 67.562,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s9",
+  "words": [
+   {
+    "id": "w194",
+    "text": "não",
+    "start": 67.562,
+    "end": 67.735,
+    "key": false
+   },
+   {
+    "id": "w195",
+    "text": "conhece...",
+    "start": 67.735,
+    "end": 68.653,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s9",
+  "words": [
+   {
+    "id": "w196",
+    "text": "algo",
+    "start": 68.653,
+    "end": 68.999,
+    "key": false
+   },
+   {
+    "id": "w197",
+    "text": "escondido",
+    "start": 68.999,
+    "end": 69.689,
+    "key": true
+   },
+   {
+    "id": "w198",
+    "text": "no",
+    "start": 69.69,
+    "end": 69.862,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s9",
+  "words": [
+   {
+    "id": "w199",
+    "text": "fundo",
+    "start": 69.862,
+    "end": 70.207,
+    "key": false
+   },
+   {
+    "id": "w200",
+    "text": "dessa",
+    "start": 70.208,
+    "end": 70.553,
+    "key": false
+   },
+   {
+    "id": "w201",
+    "text": "baía",
+    "start": 70.553,
+    "end": 70.726,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s9",
+  "words": [
+   {
+    "id": "w202",
+    "text": "há",
+    "start": 70.726,
+    "end": 70.898,
+    "key": false
+   },
+   {
+    "id": "w203",
+    "text": "mais",
+    "start": 70.898,
+    "end": 71.071,
+    "key": false
+   },
+   {
+    "id": "w204",
+    "text": "de",
+    "start": 71.071,
+    "end": 71.244,
+    "key": false
+   }
+  ]
+ },
+ {
+  "scene": "s9",
+  "words": [
+   {
+    "id": "w205",
+    "text": "400",
+    "start": 71.244,
+    "end": 71.934,
+    "key": true
+   },
+   {
+    "id": "w206",
+    "text": "anos...",
+    "start": 71.935,
+    "end": 72.28,
+    "key": true
+   }
+  ]
+ }
+]

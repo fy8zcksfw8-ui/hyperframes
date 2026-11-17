@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .tt { position: absolute; left: 0; right: 0; top: 262px; height: 240px; display: flex; align-items: center; justify-content: center; overflow: visible; }
+    .tti { width: 940px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 70px; line-height: 1.12; color: #fff; text-transform: uppercase; paint-order: stroke fill; -webkit-text-stroke: 14px #000; text-shadow: 0 8px 0 rgba(0,0,0,.55), 0 14px 28px rgba(0,0,0,.45); }
+    .tti b { color: #ffd400; font-weight: 400; }
+  </style>
+  <div id="root" data-composition-id="titles" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="t1" class="tt clip" data-start="0.0" data-duration="6.25" data-track-index="0"><div id="t1-in" class="tti">O NOME DO RIO<br>É UM <b>ERRO</b>?! 😱</div></div>
+    <div id="t2" class="tt clip" data-start="6.7" data-duration="9.55" data-track-index="0"><div id="t2-in" class="tti"><b>1502</b> –<br>Não era um rio 🤦</div></div>
+    <div id="t3" class="tt clip" data-start="16.8" data-duration="9.0" data-track-index="0"><div id="t3-in" class="tti">Quase falamos<br><b>francês</b> 🇫🇷</div></div>
+    <div id="t4" class="tt clip" data-start="26.25" data-duration="6.85" data-track-index="0"><div id="t4-in" class="tti"><b>1565</b> –<br>Nasce o Rio 🏝️</div></div>
+    <div id="t5" class="tt clip" data-start="33.6" data-duration="10.1" data-track-index="0"><div id="t5-in" class="tti">Capital de<br><b>PORTUGAL</b> 👑</div></div>
+    <div id="t6" class="tt clip" data-start="44.1" data-duration="5.9" data-track-index="0"><div id="t6-in" class="tti">Império ➡️<br><b>República</b> 🇧🇷</div></div>
+    <div id="t7" class="tt clip" data-start="50.45" data-duration="6.45" data-track-index="0"><div id="t7-in" class="tti"><b>1931</b> –<br>Cristo Redentor ✝️</div></div>
+    <div id="t8" class="tt clip" data-start="57.35" data-duration="7.05" data-track-index="0"><div id="t8-in" class="tti"><b>1960</b> –<br>Adeus, capital 💔</div></div>
+    <div id="t9" class="tt clip" data-start="68.7" data-duration="3.65" data-track-index="0"><div id="t9-in" class="tti">PARTE 2<br><b>EM BREVE</b> 👀🔥</div></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#t1-in", {opacity:1, scale:1.25, filter:'blur(0px)'}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.32, ease:"expo.out"}, 0.0);
+  tl.to("#t1-in", {opacity:0, scale:0.9, filter:"blur(10px)", duration:0.18, ease:"power3.in"}, 6.05);
+  tl.fromTo("#t2-in", {opacity:0, y:-160, rotation:-6}, {opacity:1, y:0, rotation:0, duration:0.5, ease:"back.out(2.2)"}, 6.7);
+  tl.to("#t2-in", {opacity:0, scale:0.9, filter:"blur(10px)", duration:0.18, ease:"power3.in"}, 16.05);
+  tl.fromTo("#t3-in", {opacity:0, x:-420, filter:"blur(10px)"}, {opacity:1, x:0, filter:"blur(0px)", duration:0.42, ease:"expo.out"}, 16.8);
+  tl.to("#t3-in", {opacity:0, scale:0.9, filter:"blur(10px)", duration:0.18, ease:"power3.in"}, 25.60);
+  tl.fromTo("#t4-in", {opacity:0, scale:1.9, filter:'blur(14px)'}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.32, ease:"expo.out"}, 26.25);
+  tl.to("#t4-in", {opacity:0, scale:0.9, filter:"blur(10px)", duration:0.18, ease:"power3.in"}, 32.90);
+  tl.fromTo("#t5-in", {opacity:0, y:-160, rotation:-6}, {opacity:1, y:0, rotation:0, duration:0.5, ease:"back.out(2.2)"}, 33.6);
+  tl.to("#t5-in", {opacity:0, scale:0.9, filter:"blur(10px)", duration:0.18, ease:"power3.in"}, 43.50);
+  tl.fromTo("#t6-in", {opacity:0, x:-420, filter:"blur(10px)"}, {opacity:1, x:0, filter:"blur(0px)", duration:0.42, ease:"expo.out"}, 44.1);
+  tl.to("#t6-in", {opacity:0, scale:0.9, filter:"blur(10px)", duration:0.18, ease:"power3.in"}, 49.80);
+  tl.fromTo("#t7-in", {opacity:0, scale:1.9, filter:'blur(14px)'}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.32, ease:"expo.out"}, 50.45);
+  tl.to("#t7-in", {opacity:0, scale:0.9, filter:"blur(10px)", duration:0.18, ease:"power3.in"}, 56.70);
+  tl.fromTo("#t8-in", {opacity:0, y:-160, rotation:-6}, {opacity:1, y:0, rotation:0, duration:0.5, ease:"back.out(2.2)"}, 57.35);
+  tl.to("#t8-in", {opacity:0, scale:0.9, filter:"blur(10px)", duration:0.18, ease:"power3.in"}, 64.20);
+  tl.fromTo("#t9-in", {opacity:0, scale:1.9, filter:'blur(14px)'}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.32, ease:"expo.out"}, 68.7);
+  tl.to("#t9-in", {opacity:0, scale:0.9, filter:"blur(10px)", duration:0.18, ease:"power3.in"}, 72.15);
+  window.__timelines["titles"] = tl;
+  </script>
+</template>

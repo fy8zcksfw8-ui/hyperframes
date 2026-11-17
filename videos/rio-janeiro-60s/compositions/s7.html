@@ -1,0 +1,137 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1b1446; }
+    #s7-world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s7-world svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
+    <div id="s7-world">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="s7-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0f0c33" />
+            <stop offset="0.35" stop-color="#3a2a7a" />
+            <stop offset="0.52" stop-color="#d0567a" />
+            <stop offset="0.62" stop-color="#ffb36b" />
+          </linearGradient>
+          <linearGradient id="s7-mtn" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3a6a58" />
+            <stop offset="1" stop-color="#14302a" />
+          </linearGradient>
+          <linearGradient id="s7-stone" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#9a9294" />
+            <stop offset="0.5" stop-color="#d6cfcb" />
+            <stop offset="1" stop-color="#7d7578" />
+          </linearGradient>
+          <linearGradient id="s7-lit" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff2d6" />
+            <stop offset="0.5" stop-color="#ffffff" />
+            <stop offset="1" stop-color="#ffe2b0" />
+          </linearGradient>
+          <radialGradient id="s7-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="0.3" stop-color="#ffe9a8" stop-opacity="0.6" />
+            <stop offset="1" stop-color="#ffb36b" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect x="-300" y="-300" width="1680" height="1700" fill="url(#s7-sky)" />
+        <g fill="#ffffff" opacity="0.8"><circle cx="120" cy="300" r="3" /><circle cx="300" cy="200" r="2" /><circle cx="860" cy="260" r="3" /><circle cx="980" cy="420" r="2" /><circle cx="60" cy="520" r="2" /><circle cx="720" cy="140" r="2" /></g>
+        <g id="s7-glowG" opacity="0"><circle cx="540" cy="680" r="520" fill="url(#s7-glow)" /></g>
+        <g id="s7-rays" opacity="0" fill="#fff4cc">
+          <path d="M 540 640 L 120 -200 L 260 -200 Z" opacity="0.35" /><path d="M 540 640 L 460 -260 L 620 -260 Z" opacity="0.3" />
+          <path d="M 540 640 L 820 -200 L 960 -200 Z" opacity="0.35" /><path d="M 540 640 L -200 260 L -200 420 Z" opacity="0.25" />
+          <path d="M 540 640 L 1280 260 L 1280 420 Z" opacity="0.25" />
+        </g>
+        <!-- Corcovado -->
+        <path d="M -300 1500 Q 100 1200 300 1080 Q 440 980 500 900 L 580 900 Q 660 1000 820 1100 Q 1000 1220 1380 1500 Z" fill="url(#s7-mtn)" />
+        <path d="M 500 900 L 580 900 L 600 930 L 480 930 Z" fill="#2a4a3e" />
+        <!-- city lights below -->
+        <g id="s7-city"></g>
+        <!-- scaffolding -->
+        <g id="s7-scaf" stroke="#c98a3a" stroke-width="6" fill="none">
+          <path d="M 470 900 V 520 M 610 900 V 520 M 470 820 H 610 M 470 720 H 610 M 470 620 H 610 M 470 820 L 610 720 M 470 720 L 610 620" />
+        </g>
+        <!-- statue: blocks that fly in -->
+        <g id="s7-statue">
+          <rect class="s7-blk" x="506" y="850" width="68" height="50" fill="url(#s7-stone)" />
+          <path class="s7-blk" d="M 512 850 L 518 760 L 562 760 L 568 850 Z" fill="url(#s7-stone)" />
+          <path class="s7-blk" d="M 518 760 L 522 660 L 558 660 L 562 760 Z" fill="url(#s7-stone)" />
+          <path class="s7-blk" d="M 520 660 L 526 610 Q 540 598 554 610 L 560 660 Z" fill="url(#s7-stone)" />
+          <path class="s7-armL" d="M 540 614 L 330 618 L 330 640 L 540 640 Z" fill="url(#s7-stone)" />
+          <path class="s7-armR" d="M 540 614 L 750 618 L 750 640 L 540 640 Z" fill="url(#s7-stone)" />
+          <g class="s7-blk"><rect x="532" y="586" width="16" height="22" fill="#b8b0ac" /><circle cx="540" cy="566" r="26" fill="url(#s7-stone)" /></g>
+        </g>
+        <!-- lit statue (on top, fades in) -->
+        <g id="s7-litS" opacity="0">
+          <rect x="506" y="850" width="68" height="50" fill="url(#s7-lit)" />
+          <path d="M 512 850 L 518 760 L 522 660 L 526 610 Q 540 598 554 610 L 558 660 L 562 760 L 568 850 Z" fill="url(#s7-lit)" />
+          <path d="M 330 618 L 750 618 L 750 640 L 330 640 Z" fill="url(#s7-lit)" />
+          <rect x="532" y="586" width="16" height="22" fill="#fff4dc" />
+          <circle cx="540" cy="566" r="26" fill="url(#s7-lit)" />
+          <path d="M 530 566 q 4 -3 8 0 M 542 566 q 4 -3 8 0" stroke="#a89a8a" stroke-width="1.6" fill="none" />
+          <path d="M 533 576 q 7 5 14 0" stroke="#a89a8a" stroke-width="1.6" fill="none" />
+          <path d="M 528 640 L 524 840 M 552 640 L 556 840" stroke="#e8d8c0" stroke-width="2" />
+        </g>
+        <!-- tiny workers -->
+        <g id="s7-workers">
+          <g id="s7-wk1"><rect x="-8" y="-30" width="16" height="22" rx="4" fill="#2f4a8a" /><circle cx="0" cy="-38" r="9" fill="#f0c099" /><path d="M -10 -42 q 10 -12 20 0 Z" fill="#ffcc00" /></g>
+          <g id="s7-wk2"><rect x="-8" y="-30" width="16" height="22" rx="4" fill="#a8326a" /><circle cx="0" cy="-38" r="9" fill="#c98b5e" /><path d="M -10 -42 q 10 -12 20 0 Z" fill="#ffcc00" /></g>
+          <g id="s7-wk3"><rect x="-8" y="-30" width="16" height="22" rx="4" fill="#2c6e3a" /><circle cx="0" cy="-38" r="9" fill="#8a5a3a" /><path d="M -10 -42 q 10 -12 20 0 Z" fill="#ffcc00" /></g>
+        </g>
+        <!-- fireworks -->
+        <g id="s7-fw"></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      let seed = 1931;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const ns = "http://www.w3.org/2000/svg";
+      const mk = (tag, a, p) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+      const city = document.getElementById("s7-city");
+      for (let i = 0; i < 140; i++) {
+        const x = -200 + rnd() * 1480, y = 1260 + rnd() * 260;
+        if (Math.abs(x - 540) < 260 && y < 1200) continue;
+        mk("circle", { cx: x, cy: y, r: 2 + rnd() * 3, fill: rnd() > 0.3 ? "#ffd27a" : "#ffffff", opacity: 0.85 }, city);
+      }
+      const fw = document.getElementById("s7-fw");
+      const cols = ["#ff5a7a", "#ffd400", "#5ad1ff", "#9b6bff", "#5aff9b", "#ff9a3a"];
+      [[230, 600], [850, 560], [160, 860], [920, 820], [330, 720], [760, 700]].forEach(([cx, cy], b) => {
+        const g = mk("g", { class: "s7-burst", "data-cx": cx, "data-cy": cy, opacity: 0 }, fw);
+        for (let k = 0; k < 14; k++) {
+          const a = (k / 14) * Math.PI * 2, r = 110 + rnd() * 30;
+          mk("circle", { cx: cx + Math.cos(a) * r, cy: cy + Math.sin(a) * r, r: 7, fill: cols[(b + k) % cols.length] }, g);
+          mk("path", { d: `M ${cx + Math.cos(a) * r * 0.55} ${cy + Math.sin(a) * r * 0.55} L ${cx + Math.cos(a) * r * 0.85} ${cy + Math.sin(a) * r * 0.85}`, stroke: cols[(b + k) % cols.length], "stroke-width": 4, "stroke-linecap": "round" }, g);
+        }
+      });
+    })();
+    const tl = gsap.timeline({ paused: true });
+    // camera
+    tl.fromTo("#s7-world", { scale: 1.3, x: 540 - 1.3 * 540, y: 980 - 1.3 * 900, transformOrigin: "0px 0px" }, { scale: 1.0, x: 0, y: 0, duration: 3.4, ease: "power2.inOut" }, 0);
+    // workers climb
+    tl.fromTo("#s7-wk1", { x: 200, y: 1250 }, { x: 470, y: 900, duration: 2.6, ease: "none" }, 0);
+    tl.fromTo("#s7-wk2", { x: 900, y: 1290 }, { x: 610, y: 905, duration: 2.8, ease: "none" }, 0.1);
+    tl.fromTo("#s7-wk3", { x: 120, y: 1400 }, { x: 430, y: 1010, duration: 2.8, ease: "none" }, 0.2);
+    tl.fromTo("#s7-workers > g", { rotation: -6, transformOrigin: "50% 100%" }, { rotation: 6, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 13 }, 0);
+    // blocks fly up and stack
+    tl.fromTo("#s7-scaf", { scaleY: 0, svgOrigin: "540 900" }, { scaleY: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.2);
+    tl.fromTo("#s7-statue .s7-blk", { y: 700, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.8)", stagger: 0.38 }, 0.6);
+    tl.fromTo("#s7-statue .s7-armL", { x: -520, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 2.55);
+    tl.fromTo("#s7-statue .s7-armR", { x: 520, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 2.65);
+    // 1931: the lights come on
+    tl.to("#s7-scaf", { opacity: 0, y: 200, duration: 0.35, ease: "power2.in" }, 3.3);
+    tl.to("#s7-workers", { opacity: 0, duration: 0.3 }, 3.3);
+    tl.fromTo("#s7-litS", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 3.6);
+    tl.fromTo("#s7-glowG", { opacity: 0, scale: 0.4, svgOrigin: "540 680" }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 3.6);
+    tl.fromTo("#s7-rays", { opacity: 0, rotation: -8, svgOrigin: "540 640" }, { opacity: 1, rotation: 6, duration: 3.3, ease: "sine.inOut" }, 3.6);
+    document.querySelectorAll("#s7-fw .s7-burst").forEach((b, i) => {
+      const t = 3.75 + i * 0.32, o = `${b.dataset.cx} ${b.dataset.cy}`;
+      tl.fromTo(b, { opacity: 1, scale: 0.05, svgOrigin: o }, { scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, t);
+      tl.to(b, { opacity: 0, y: 40, duration: 0.6, ease: "power1.in" }, t + 0.5);
+    });
+    // emotional close-up on the face
+    tl.to("#s7-world", { scale: 2.6, x: 540 - 2.6 * 540, y: 780 - 2.6 * 600, duration: 2.6, ease: "power2.inOut" }, 4.3);
+    window.__timelines["s7"] = tl;
+  </script>
+</template>

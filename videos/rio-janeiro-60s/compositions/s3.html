@@ -1,0 +1,226 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ffd9a0; }
+    #s3-world, #s3-front { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s3-world svg, #s3-front svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="s3-world">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="s3-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5fa8e0" />
+            <stop offset="0.38" stop-color="#9fd0f0" />
+            <stop offset="0.55" stop-color="#ffe1a8" />
+          </linearGradient>
+          <linearGradient id="s3-sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5cc3c9" />
+            <stop offset="0.5" stop-color="#1f8aa0" />
+            <stop offset="1" stop-color="#0f5470" />
+          </linearGradient>
+          <linearGradient id="s3-isle" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6fbf5a" />
+            <stop offset="1" stop-color="#2f7d3e" />
+          </linearGradient>
+          <linearGradient id="s3-wall" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#f2e2c0" />
+            <stop offset="1" stop-color="#c9ad7c" />
+          </linearGradient>
+          <linearGradient id="s3-hull" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a86a35" />
+            <stop offset="1" stop-color="#5b3416" />
+          </linearGradient>
+          <radialGradient id="s3-smoke" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="0.7" stop-color="#e6e0d8" stop-opacity="0.8" />
+            <stop offset="1" stop-color="#d8d0c6" stop-opacity="0" />
+          </radialGradient>
+          <g id="s3-ship">
+            <path d="M -170 0 L 170 0 Q 150 70 100 80 L -110 80 Q -160 60 -170 0 Z" fill="url(#s3-hull)" />
+            <rect x="-150" y="8" width="300" height="8" fill="#e0b46a" />
+            <circle cx="-80" cy="34" r="9" fill="#2a1a10" /><circle cx="-20" cy="34" r="9" fill="#2a1a10" /><circle cx="40" cy="34" r="9" fill="#2a1a10" /><circle cx="100" cy="34" r="9" fill="#2a1a10" />
+            <rect x="-6" y="-300" width="10" height="300" fill="#4a2a12" />
+            <rect x="-96" y="-230" width="8" height="230" fill="#4a2a12" />
+            <path d="M -70 -270 Q 0 -240 70 -270 L 64 -110 Q 0 -90 -64 -110 Z" fill="#fffaf0" />
+            <path d="M -130 -210 Q -92 -192 -54 -210 L -58 -90 Q -92 -80 -126 -90 Z" fill="#fffaf0" />
+            <path d="M -10 -230 h 20 v 30 h 30 v 20 h -30 v 40 h -20 v -40 h -30 v -20 h 30 Z" fill="#d42a2a" />
+          </g>
+        </defs>
+        <rect x="-200" y="-200" width="1480" height="1300" fill="url(#s3-sky)" />
+        <g fill="#ffffff" opacity="0.85">
+          <ellipse cx="200" cy="560" rx="120" ry="34" /><ellipse cx="260" cy="540" rx="80" ry="40" />
+          <ellipse cx="860" cy="620" rx="140" ry="36" /><ellipse cx="900" cy="596" rx="80" ry="40" />
+        </g>
+        <path d="M -200 1000 Q -60 640 80 630 Q 200 640 260 1000 Z" fill="#4f8f6a" />
+        <path d="M 700 1000 Q 860 760 1000 790 Q 1120 780 1300 1000 Z" fill="#5b9a72" />
+        <rect x="-200" y="990" width="1480" height="1200" fill="url(#s3-sea)" />
+        <g id="s3-glint" stroke="#e8fbff" stroke-width="3" opacity="0.7" stroke-linecap="round">
+          <path d="M 80 1060 h 70 M 400 1110 h 110 M 760 1050 h 80 M 240 1170 h 60 M 900 1150 h 90" />
+        </g>
+        <!-- island -->
+        <path d="M 400 1010 Q 450 930 560 920 Q 700 915 780 960 Q 830 990 840 1010 Z" fill="url(#s3-isle)" />
+        <ellipse cx="620" cy="1012" rx="240" ry="14" fill="#f3e2b5" />
+        <!-- fort (rises) -->
+        <g id="s3-fort">
+          <rect x="490" y="860" width="260" height="80" fill="url(#s3-wall)" />
+          <path d="M 490 860 h 26 v -18 h 26 v 18 h 26 v -18 h 26 v 18 h 26 v -18 h 26 v 18 h 26 v -18 h 26 v 18 h 26 v -18 h 26 v 18" fill="url(#s3-wall)" />
+          <rect x="590" y="800" width="70" height="90" fill="url(#s3-wall)" />
+          <path d="M 585 800 L 625 760 L 665 800 Z" fill="#2a5aa8" />
+          <rect x="612" y="900" width="26" height="40" rx="13" fill="#5b3416" />
+        </g>
+        <!-- french flag (royal blue with fleurs-de-lis) -->
+        <g id="s3-flagpole">
+          <rect x="680" y="700" width="7" height="170" fill="#3a2a1a" />
+          <g id="s3-flag">
+            <path d="M 687 704 Q 740 690 790 706 L 790 776 Q 740 760 687 774 Z" fill="#1e46a8" />
+            <text x="738" y="752" text-anchor="middle" font-size="40" fill="#ffd400" font-family="EB Garamond, serif">⚜</text>
+          </g>
+        </g>
+        <!-- small french soldier -->
+        <g id="s3-soldier">
+          <rect x="520" y="910" width="40" height="44" rx="10" fill="#1e46a8" />
+          <circle cx="540" cy="890" r="24" fill="#f2c49b" />
+          <path d="M 512 882 Q 540 850 568 882 Z" fill="#c9ccd6" />
+          <path d="M 510 882 h 60" stroke="#9aa0b0" stroke-width="5" />
+          <circle cx="532" cy="890" r="4" fill="#2a1a10" /><circle cx="548" cy="890" r="4" fill="#2a1a10" />
+          <path id="s3-mustache" d="M 524 902 q 8 -8 16 0 q 8 -8 16 0 q -8 6 -16 2 q -8 4 -16 -2 Z" fill="#3a2010" />
+        </g>
+        <!-- portuguese fleet -->
+        <g transform="translate(150 1100) scale(0.7)"><g id="s3-shipA"><use href="#s3-ship" /></g></g>
+        <g transform="translate(330 1210) scale(0.85)"><g id="s3-shipB"><use href="#s3-ship" /></g></g>
+        <!-- muzzle flashes -->
+        <g id="s3-flashA" opacity="0"><circle cx="230" cy="1120" r="36" fill="#fff3b0" /><circle cx="230" cy="1120" r="18" fill="#ffffff" /></g>
+        <g id="s3-flashB" opacity="0"><circle cx="420" cy="1235" r="44" fill="#fff3b0" /><circle cx="420" cy="1235" r="22" fill="#ffffff" /></g>
+        <!-- cannonballs: outer g moves x, inner moves y -->
+        <g id="s3-ballAx"><g id="s3-ballAy"><circle cx="230" cy="1120" r="14" fill="#1a1a1a" /></g></g>
+        <g id="s3-ballBx"><g id="s3-ballBy"><circle cx="420" cy="1235" r="16" fill="#1a1a1a" /></g></g>
+        <!-- smoke -->
+        <circle id="s3-smA" cx="250" cy="1110" r="80" fill="url(#s3-smoke)" opacity="0" />
+        <circle id="s3-smB" cx="440" cy="1225" r="90" fill="url(#s3-smoke)" opacity="0" />
+        <circle id="s3-smC" cx="620" cy="860" r="120" fill="url(#s3-smoke)" opacity="0" />
+        <circle id="s3-smD" cx="700" cy="900" r="110" fill="url(#s3-smoke)" opacity="0" />
+        <g id="s3-boom" opacity="0">
+          <circle cx="650" cy="880" r="70" fill="#ffb347" /><circle cx="650" cy="880" r="40" fill="#fff3b0" />
+        </g>
+        <!-- portuguese banner rises at the end -->
+        <g id="s3-ptflag" opacity="0">
+          <rect x="560" y="700" width="7" height="170" fill="#3a2a1a" />
+          <path d="M 567 704 Q 620 690 670 706 L 670 776 Q 620 760 567 774 Z" fill="#ffffff" />
+          <path d="M 610 714 h 14 v 18 h 18 v 14 h -18 v 22 h -14 v -22 h -18 v -14 h 18 Z" fill="#d42a2a" />
+        </g>
+      </svg>
+    </div>
+    <!-- jungle foreground with Tupinamba watchers -->
+    <div id="s3-front">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="s3-leaf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3fae5a" />
+            <stop offset="1" stop-color="#14532d" />
+          </linearGradient>
+          <g id="s3-feathers">
+            <path d="M 0 0 L -95 -70 L -80 -20 Z" fill="#e8322b" />
+            <path d="M 0 0 L -70 -110 L -40 -40 Z" fill="#ffcc00" />
+            <path d="M 0 0 L -25 -130 L 0 -50 Z" fill="#e8322b" />
+            <path d="M 0 0 L 25 -130 L 0 -50 Z" fill="#2a6fdb" />
+            <path d="M 0 0 L 70 -110 L 40 -40 Z" fill="#ffcc00" />
+            <path d="M 0 0 L 95 -70 L 80 -20 Z" fill="#e8322b" />
+          </g>
+        </defs>
+        <!-- left watcher -->
+        <g id="s3-tL">
+          <g transform="translate(150 1040)">
+            <use href="#s3-feathers" transform="translate(0 -40)" />
+            <ellipse cx="0" cy="0" rx="78" ry="86" fill="#a8643a" />
+            <path d="M -80 -20 Q -80 -96 0 -96 Q 80 -96 80 -20 Q 40 -50 0 -48 Q -40 -50 -80 -20 Z" fill="#1a1010" />
+            <path d="M -60 20 h 30 M -60 34 h 30 M 30 20 h 30 M 30 34 h 30" stroke="#d6281e" stroke-width="7" stroke-linecap="round" />
+            <ellipse cx="-28" cy="-6" rx="20" ry="24" fill="#fff" /><ellipse cx="28" cy="-6" rx="20" ry="24" fill="#fff" />
+            <g id="s3-pupL"><circle cx="-24" cy="-4" r="10" fill="#1a1010" /><circle cx="32" cy="-4" r="10" fill="#1a1010" /></g>
+            <path id="s3-mL" d="M -18 46 Q 0 56 18 46" stroke="#5a1a14" stroke-width="6" stroke-linecap="round" fill="none" />
+          </g>
+        </g>
+        <!-- right watcher -->
+        <g id="s3-tR">
+          <g transform="translate(935 1080)">
+            <use href="#s3-feathers" transform="translate(0 -40) scale(0.9)" />
+            <ellipse cx="0" cy="0" rx="72" ry="80" fill="#9a5a32" />
+            <path d="M -74 -20 Q -74 -90 0 -90 Q 74 -90 74 -20 Q 36 -46 0 -44 Q -36 -46 -74 -20 Z" fill="#1a1010" />
+            <path d="M -8 -70 v 40" stroke="#1e3fa0" stroke-width="7" stroke-linecap="round" />
+            <ellipse cx="-26" cy="-4" rx="19" ry="23" fill="#fff" /><ellipse cx="26" cy="-4" rx="19" ry="23" fill="#fff" />
+            <g id="s3-pupR"><circle cx="-30" cy="-2" r="10" fill="#1a1010" /><circle cx="22" cy="-2" r="10" fill="#1a1010" /></g>
+            <ellipse id="s3-mR" cx="0" cy="44" rx="12" ry="14" fill="#5a1a14" />
+          </g>
+        </g>
+        <g id="s3-leavesL" fill="url(#s3-leaf)">
+          <path d="M -120 820 Q 160 860 260 1010 Q 120 1000 -120 940 Z" />
+          <path d="M -120 1090 Q 200 1030 300 1160 Q 120 1200 -120 1180 Z" />
+          <path d="M -120 1250 Q 150 1210 260 1330 Q 80 1360 -120 1340 Z" />
+          <path d="M 260 1010 Q 140 960 -40 900 M 300 1160 Q 120 1140 -60 1140" stroke="#0e3d20" stroke-width="5" fill="none" />
+        </g>
+        <g id="s3-leavesR" fill="url(#s3-leaf)">
+          <path d="M 1200 860 Q 900 880 800 1030 Q 960 1020 1200 960 Z" />
+          <path d="M 1200 1130 Q 880 1080 780 1200 Q 960 1240 1200 1220 Z" />
+          <path d="M 1200 1280 Q 940 1250 840 1360 Q 1000 1390 1200 1370 Z" />
+          <path d="M 800 1030 Q 940 980 1120 920 M 780 1200 Q 960 1180 1140 1180" stroke="#0e3d20" stroke-width="5" fill="none" />
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // camera: wide drift, push to the island, then battle
+    tl.fromTo("#s3-world", { scale: 1.18, x: 0, y: 80, transformOrigin: "620px 940px" }, { scale: 1.0, y: 0, duration: 3.0, ease: "power2.out" }, 0);
+    tl.to("#s3-world", { scale: 1.12, x: -30, duration: 3.0, ease: "sine.inOut" }, 3.0);
+    tl.to("#s3-world", { scale: 0.98, x: 40, y: 10, duration: 1.2, ease: "power3.out" }, 6.0);
+    tl.to("#s3-world", { scale: 1.06, x: 10, duration: 2.3, ease: "sine.inOut" }, 7.2);
+    tl.fromTo("#s3-glint", { x: -50 }, { x: 60, duration: 9.5, ease: "none" }, 0);
+    // flag drops from the sky and plants
+    tl.fromTo("#s3-flagpole", { y: -1000 }, { y: 0, duration: 0.5, ease: "power3.in" }, 0.1);
+    tl.fromTo("#s3-flagpole", { scaleY: 1, svgOrigin: "684 870" }, { scaleY: 0.86, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1 }, 0.6);
+    tl.fromTo("#s3-flag", { skewY: 0, svgOrigin: "687 740" }, { skewY: 6, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 17 }, 0.6);
+    // the fort rises
+    tl.fromTo("#s3-fort", { scaleY: 0, svgOrigin: "620 940" }, { scaleY: 1, duration: 0.7, ease: "back.out(1.8)" }, 0.9);
+    tl.fromTo("#s3-soldier", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 1.4);
+    tl.fromTo("#s3-mustache", { rotation: 0, svgOrigin: "540 902" }, { rotation: 12, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 5 }, 1.9);
+    // jungle closes in: the Tupinamba watch
+    tl.fromTo("#s3-leavesL", { x: -420 }, { x: 0, duration: 0.6, ease: "power3.out" }, 2.85);
+    tl.fromTo("#s3-leavesR", { x: 420 }, { x: 0, duration: 0.6, ease: "power3.out" }, 2.9);
+    tl.fromTo("#s3-tL", { x: -300 }, { x: 0, duration: 0.55, ease: "back.out(1.6)" }, 3.2);
+    tl.fromTo("#s3-tR", { x: 300 }, { x: 0, duration: 0.55, ease: "back.out(1.6)" }, 3.5);
+    tl.fromTo("#s3-pupL", { x: 0 }, { x: 12, duration: 0.25, ease: "power2.out" }, 3.9);
+    tl.to("#s3-pupL", { x: -8, duration: 0.25, ease: "power2.inOut" }, 4.6);
+    tl.to("#s3-pupL", { x: 14, duration: 0.25, ease: "power2.inOut" }, 5.2);
+    tl.fromTo("#s3-pupR", { x: 0 }, { x: -12, duration: 0.25, ease: "power2.out" }, 4.1);
+    tl.to("#s3-pupR", { x: 6, duration: 0.25, ease: "power2.inOut" }, 4.9);
+    tl.fromTo("#s3-mR", { scaleY: 0.5, svgOrigin: "935 1124" }, { scaleY: 1.3, duration: 0.2, ease: "back.out(3)" }, 4.4);
+    tl.to("#s3-leavesL, #s3-tL", { x: -460, duration: 0.45, ease: "power3.in" }, 5.75);
+    tl.to("#s3-leavesR, #s3-tR", { x: 460, duration: 0.45, ease: "power3.in" }, 5.8);
+    // the battle, in slow motion
+    tl.fromTo("#s3-shipA", { x: -500 }, { x: 0, duration: 0.9, ease: "power3.out" }, 5.9);
+    tl.fromTo("#s3-shipB", { x: -600 }, { x: 0, duration: 1.0, ease: "power3.out" }, 5.95);
+    tl.fromTo("#s3-shipA", { rotation: -2, svgOrigin: "0 60" }, { rotation: 2, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 3 }, 6.0);
+    const fire = (fl, sm, bx, by, dx, peak, t) => {
+      tl.fromTo(fl, { opacity: 1, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.6, duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+      tl.fromTo(sm, { opacity: 0.95, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 0, scale: 2.2, x: -40, y: -60, duration: 2.4, ease: "power1.out", immediateRender: false }, t);
+      tl.fromTo(bx, { x: 0, opacity: 0 }, { x: dx, opacity: 1, duration: 1.4, ease: "none" }, t);
+      tl.fromTo(by, { y: 0 }, { y: peak, duration: 0.7, ease: "power1.out" }, t);
+      tl.to(by, { y: peak + 380, duration: 0.7, ease: "power1.in" }, t + 0.7);
+      tl.set(bx, { opacity: 0 }, t + 1.4);
+    };
+    fire("#s3-flashA", "#s3-smA", "#s3-ballAx", "#s3-ballAy", 420, -560, 6.25);
+    fire("#s3-flashB", "#s3-smB", "#s3-ballBx", "#s3-ballBy", 260, -700, 6.7);
+    // hits on the fort
+    tl.fromTo("#s3-boom", { opacity: 1, scale: 0.3, svgOrigin: "650 880" }, { opacity: 0, scale: 2.0, duration: 0.5, ease: "power2.out", immediateRender: false }, 7.65);
+    tl.fromTo("#s3-smC", { opacity: 0.9, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 0, scale: 2, y: -80, duration: 1.8, ease: "power1.out", immediateRender: false }, 7.7);
+    tl.fromTo("#s3-smD", { opacity: 0.9, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 0, scale: 2, y: -60, duration: 1.6, ease: "power1.out", immediateRender: false }, 8.1);
+    // camera shake (deterministic)
+    [0, 1, 2, 3, 4, 5].forEach((i) => tl.to("#s3-front", { x: i % 2 ? 14 : -14, y: i % 2 ? -8 : 8, duration: 0.05, ease: "none" }, 7.65 + i * 0.05));
+    tl.to("#s3-front", { x: 0, y: 0, duration: 0.08 }, 7.95);
+    // French flag topples, Portuguese banner rises
+    tl.to("#s3-flagpole", { rotation: 80, svgOrigin: "684 870", duration: 0.6, ease: "power2.in" }, 8.2);
+    tl.to("#s3-flagpole", { opacity: 0, duration: 0.2 }, 8.8);
+    tl.to("#s3-soldier", { x: 260, y: 30, rotation: 20, svgOrigin: "540 930", duration: 0.5, ease: "power2.in" }, 8.0);
+    tl.fromTo("#s3-ptflag", { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, 8.75);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>
