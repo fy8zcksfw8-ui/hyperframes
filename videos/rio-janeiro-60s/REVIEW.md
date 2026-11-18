@@ -23,6 +23,11 @@ de legendas (`captions.html`), títulos (`titles.html`) e flashes de transição
 ## O que foi medido e o que só foi olhado
 
 - `hyperframes check`: 0 erros (lint, runtime, layout, motion, áudio).
+- **Mix medido (EBU R128) por cena** com stems simulados (voz × trilha+efeitos): a narração
+  fica de 6 a 10 LU acima do fundo. A primeira versão tinha efeitos mais altos que a voz;
+  a trilha agora passa por um AGC suave em `tools/audio.py` e os efeitos foram baixados.
+- Bugs de pivô SVG corrigidos depois de inspecionar frames do MP4: a boca do tupinambá
+  aparecia como ponto no mar (cena 3) e o sino saía da torre (cena 4).
 - Cerca de 45 frames inspecionados, com todas as cenas no início, meio e clímax.
 - **Não ouvido:** narração, trilha e efeitos foram gerados e posicionados, mas ninguém os
   escutou. A pronúncia dos números (ex.: "1502") depende do fonemizador pt-BR.

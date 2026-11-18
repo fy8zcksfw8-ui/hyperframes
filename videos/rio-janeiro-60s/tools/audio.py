@@ -110,6 +110,16 @@ for k in range(14):
 add(mus, timpani(31, 1.2), 72.4)
 # end card button
 for k, n in enumerate([72, 76, 79]): add(mus, pluck(midi(n), 0.5, 0.35), 73.1 + k * 0.08)
+# level the sections (gentle AGC) so the bed sits evenly under the narration
+def movavg(x, n):
+    c = np.cumsum(np.concatenate([[0.0], x]))
+    out = (c[n:] - c[:-n]) / n
+    pad = n // 2
+    return np.concatenate([np.full(pad, out[0]), out, np.full(len(x) - len(out) - pad, out[-1])])
+rms = np.sqrt(movavg(mus ** 2, int(1.0 * SR)) + 1e-12)
+rms = movavg(rms, int(2.0 * SR))
+target = np.median(rms[int(30 * SR):int(60 * SR)])
+mus = mus * np.clip(target / np.maximum(rms, 1e-6), 0.6, 3.5)
 # master fade edges
 fade = np.ones_like(mus); n = int(0.3 * SR); fade[:n] = np.linspace(0.6, 1, n); fade[-int(1.5 * SR):] = np.linspace(1, 0, int(1.5 * SR))
 save("music", mus * fade)
