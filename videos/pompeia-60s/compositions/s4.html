@@ -1,0 +1,259 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #6fb8e8; }
+    #s4-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s4-cam svg { position: absolute; left: 0; top: 0; overflow: visible; }
+    #s4-flash { position: absolute; inset: 0; background: #fff6e0; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div id="s4-cam">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="s4-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3f8fd8" />
+            <stop offset="0.6" stop-color="#a8daf5" />
+            <stop offset="0.8" stop-color="#ffe8c0" />
+          </linearGradient>
+          <linearGradient id="s4-dark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a1416" />
+            <stop offset="0.7" stop-color="#4a3a36" />
+            <stop offset="1" stop-color="#8a5a3a" />
+          </linearGradient>
+          <linearGradient id="s4-stone" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#f4ead6" />
+            <stop offset="1" stop-color="#cdbb98" />
+          </linearGradient>
+          <radialGradient id="s4-lava" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#fff2b0" />
+            <stop offset="0.4" stop-color="#ff7a2a" />
+            <stop offset="1" stop-color="#ff3a1a" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect x="-1200" y="-2600" width="3480" height="3800" fill="url(#s4-sky)" />
+        <rect id="s4-night" x="-1200" y="-2600" width="3480" height="3800" fill="url(#s4-dark)" opacity="0" />
+        <!-- the plume (grows) -->
+        <g id="s4-plume"></g>
+        <g id="s4-bolts" stroke="#fffbd0" stroke-width="8" fill="none" stroke-linejoin="round" opacity="0">
+          <path d="M 470 -150 L 430 -40 L 480 -40 L 420 100" /><path d="M 650 -420 L 690 -300 L 640 -300 L 700 -160" />
+        </g>
+        <circle id="s4-glow" cx="564" cy="450" r="260" fill="url(#s4-lava)" opacity="0" />
+        <g id="s4-vesWrap"></g>
+        <g id="s4-cap"><path d="M 474 494 Q 524 434 564 442 Q 624 434 664 504 Z" fill="#4a5a3a" /></g>
+        <circle id="s4-ring" cx="564" cy="460" r="80" fill="none" stroke="#fff6d8" stroke-width="14" opacity="0" />
+        <!-- altimeter -->
+        <g id="s4-alt" opacity="0">
+          <rect x="930" y="-2000" width="16" height="2560" rx="8" fill="#ffffff" opacity="0.8" />
+          <g fill="#ffffff" font-family="Archivo Black, sans-serif" font-size="44">
+            <text x="960" y="560">0</text><text x="960" y="-160">10 KM</text><text x="960" y="-880">20 KM</text>
+          </g>
+          <text id="s4-30" x="760" y="-1590" font-family="Archivo Black, sans-serif" font-size="92" fill="#ffd400" stroke="#000" stroke-width="10" paint-order="stroke">30 KM</text>
+          <rect id="s4-altFill" x="930" y="-2000" width="16" height="2560" rx="8" fill="#ff7a2a" />
+        </g>
+        <!-- forum in the foreground -->
+        <rect x="-400" y="1000" width="1880" height="1100" fill="#d8c8a4" />
+        <g id="s4-forum"></g>
+        <rect x="-400" y="1300" width="1880" height="40" fill="#bfae8a" />
+        <g id="s4-people"></g>
+        <g id="s4-rain" fill="#8a8078"></g>
+      </svg>
+    </div>
+    <div id="s4-flash"></div>
+  </div>
+  <script>
+    // Shared drawing helpers, injected into every scene by tools/build.py.
+// Deterministic: no Math.random, no time. Characters are cartoon SVG rigs.
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function rng(seed) {
+  let s = seed % 2147483647;
+  if (s <= 0) s += 2147483646;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+// person(parent, id, {x, y, s, skin, outfit, hair, hairColor, hat, beard, mustache, flip})
+// Ids made: id-body, id-head, id-eyes, id-pupils, id-browL, id-browR,
+// id-mSmile, id-mO, id-mFrown, id-mGrin, id-armL, id-armR, id-handL, id-handR
+function person(parent, id, o) {
+  const p = Object.assign({ x: 0, y: 0, s: 1, skin: "#f2c49b", outfit: "#e8e0cc", hair: "short", hairColor: "#3a2414", hat: null, beard: false, mustache: false, flip: false, legs: "#7a4a2a", trim: "#b8862e" }, o);
+  const outer = el("g", { transform: `translate(${p.x} ${p.y}) scale(${p.flip ? -p.s : p.s} ${p.s})` }, parent);
+  const g = el("g", { id }, outer);
+  const body = el("g", { id: `${id}-body` }, g);
+  el("rect", { x: -40, y: -92, width: 30, height: 92, rx: 12, fill: p.legs }, body);
+  el("rect", { x: 10, y: -92, width: 30, height: 92, rx: 12, fill: p.legs }, body);
+  el("ellipse", { cx: -26, cy: -2, rx: 24, ry: 9, fill: "#5a3418" }, body);
+  el("ellipse", { cx: 26, cy: -2, rx: 24, ry: 9, fill: "#5a3418" }, body);
+  el("path", { d: "M -58 -200 Q 0 -216 58 -200 L 72 -78 Q 0 -66 -72 -78 Z", fill: p.outfit }, body);
+  el("path", { d: "M -66 -112 Q 0 -100 66 -112", stroke: p.trim, "stroke-width": 9, fill: "none" }, body);
+  el("path", { d: "M -24 -204 Q 0 -186 24 -204", stroke: "rgba(0,0,0,.15)", "stroke-width": 5, fill: "none" }, body);
+  const arm = (side) => {
+    const sx = side * 56;
+    const a = el("g", { id: `${id}-arm${side < 0 ? "L" : "R"}` }, g);
+    el("path", { d: `M ${sx} -192 Q ${sx + side * 26} -150 ${sx + side * 18} -104`, stroke: p.outfit, "stroke-width": 30, "stroke-linecap": "round", fill: "none" }, a);
+    el("circle", { id: `${id}-hand${side < 0 ? "L" : "R"}`, cx: sx + side * 18, cy: -100, r: 16, fill: p.skin }, a);
+    return a;
+  };
+  arm(-1);
+  arm(1);
+  const head = el("g", { id: `${id}-head` }, g);
+  el("rect", { x: -14, y: -226, width: 28, height: 28, fill: p.skin }, head);
+  el("ellipse", { cx: -60, cy: -268, rx: 12, ry: 18, fill: p.skin }, head);
+  el("ellipse", { cx: 60, cy: -268, rx: 12, ry: 18, fill: p.skin }, head);
+  el("ellipse", { cx: 0, cy: -272, rx: 62, ry: 68, fill: p.skin }, head);
+  const hc = p.hairColor;
+  if (p.hair === "short") el("path", { d: "M -64 -282 Q -66 -346 0 -346 Q 66 -346 64 -282 Q 40 -316 0 -314 Q -40 -316 -64 -282 Z", fill: hc }, head);
+  if (p.hair === "curly") [[-48, -318, 24], [-18, -336, 26], [16, -336, 26], [46, -318, 24], [-62, -290, 18], [62, -290, 18]].forEach(([cx, cy, r]) => el("circle", { cx, cy, r, fill: hc }, head));
+  if (p.hair === "long") { el("path", { d: "M -66 -270 Q -70 -350 0 -350 Q 70 -350 66 -270 L 70 -200 Q 50 -230 50 -290 Q 0 -320 -50 -290 Q -50 -230 -70 -200 Z", fill: hc }, head); }
+  if (p.hair === "bun") { el("path", { d: "M -64 -282 Q -66 -346 0 -346 Q 66 -346 64 -282 Q 40 -316 0 -314 Q -40 -316 -64 -282 Z", fill: hc }, head); el("circle", { cx: 0, cy: -352, r: 22, fill: hc }, head); }
+  if (p.beard) el("path", { d: "M -58 -258 Q -54 -192 0 -186 Q 54 -192 58 -258 Q 34 -232 0 -232 Q -34 -232 -58 -258 Z", fill: p.beard === true ? hc : p.beard }, head);
+  // eyes
+  const eyes = el("g", { id: `${id}-eyes` }, head);
+  el("ellipse", { cx: -24, cy: -280, rx: 16, ry: 19, fill: "#fff" }, eyes);
+  el("ellipse", { cx: 24, cy: -280, rx: 16, ry: 19, fill: "#fff" }, eyes);
+  const pu = el("g", { id: `${id}-pupils` }, eyes);
+  el("circle", { cx: -21, cy: -277, r: 8.5, fill: "#22140c" }, pu);
+  el("circle", { cx: 27, cy: -277, r: 8.5, fill: "#22140c" }, pu);
+  el("circle", { cx: -18, cy: -281, r: 3, fill: "#fff" }, pu);
+  el("circle", { cx: 30, cy: -281, r: 3, fill: "#fff" }, pu);
+  el("path", { id: `${id}-browL`, d: "M -42 -306 Q -24 -316 -8 -306", stroke: "#2a1a10", "stroke-width": 7, "stroke-linecap": "round", fill: "none" }, head);
+  el("path", { id: `${id}-browR`, d: "M 8 -306 Q 24 -316 42 -306", stroke: "#2a1a10", "stroke-width": 7, "stroke-linecap": "round", fill: "none" }, head);
+  el("ellipse", { cx: 2, cy: -254, rx: 13, ry: 11, fill: "rgba(160,60,40,.35)" }, head);
+  el("circle", { cx: -38, cy: -248, r: 11, fill: "#ff8a8a", opacity: 0.35 }, head);
+  el("circle", { cx: 40, cy: -248, r: 11, fill: "#ff8a8a", opacity: 0.35 }, head);
+  if (p.mustache) el("path", { d: "M -30 -238 Q -14 -252 0 -240 Q 14 -252 30 -238 Q 14 -230 0 -236 Q -14 -230 -30 -238 Z", fill: p.mustache === true ? hc : p.mustache }, head);
+  el("path", { id: `${id}-mSmile`, d: "M -18 -226 Q 0 -212 18 -226", stroke: "#6a1a18", "stroke-width": 6, "stroke-linecap": "round", fill: "none" }, head);
+  el("ellipse", { id: `${id}-mO`, cx: 0, cy: -222, rx: 11, ry: 14, fill: "#6a1a18", opacity: 0 }, head);
+  el("path", { id: `${id}-mFrown`, d: "M -18 -216 Q 0 -230 18 -216", stroke: "#6a1a18", "stroke-width": 6, "stroke-linecap": "round", fill: "none", opacity: 0 }, head);
+  el("path", { id: `${id}-mGrin`, d: "M -24 -232 Q 0 -232 24 -232 Q 20 -206 0 -204 Q -20 -206 -24 -232 Z", fill: "#6a1a18", opacity: 0 }, head);
+  // hats
+  if (p.hat === "baker") { el("path", { d: "M -50 -320 Q -70 -380 -30 -392 Q -10 -420 20 -398 Q 70 -396 52 -320 Z", fill: "#fffaf0" }, head); el("rect", { x: -54, y: -330, width: 108, height: 22, rx: 8, fill: "#f2ead8" }, head); }
+  if (p.hat === "laurel") [-1, 1].forEach((sd) => { for (let i = 0; i < 5; i++) el("ellipse", { cx: sd * (20 + i * 9), cy: -338 + i * 9, rx: 10, ry: 5, fill: "#5f9a3a", transform: `rotate(${sd * (20 + i * 12)} ${sd * (20 + i * 9)} ${-338 + i * 9})` }, head); });
+  if (p.hat === "helmet") { el("path", { d: "M -66 -286 Q -66 -360 0 -362 Q 66 -360 66 -286 Q 40 -300 0 -300 Q -40 -300 -66 -286 Z", fill: "#d9b048" }, head); el("path", { d: "M -50 -352 Q 0 -420 50 -352 Q 0 -380 -50 -352 Z", fill: "#c8262c" }, head); }
+  if (p.hat === "tricorne") el("path", { d: "M -90 -318 Q -40 -330 0 -380 Q 40 -330 90 -318 Q 40 -300 0 -310 Q -40 -300 -90 -318 Z", fill: "#1f1a2a" }, head);
+  if (p.hat === "tophat") { el("rect", { x: -44, y: -410, width: 88, height: 88, rx: 6, fill: "#1a1a22" }, head); el("rect", { x: -70, y: -330, width: 140, height: 14, rx: 7, fill: "#1a1a22" }, head); el("rect", { x: -44, y: -350, width: 88, height: 12, fill: "#7a1a2a" }, head); }
+  if (p.hat === "hardhat") { el("path", { d: "M -68 -296 Q -64 -364 0 -366 Q 64 -364 68 -296 Z", fill: "#ffc21a" }, head); el("rect", { x: -78, y: -302, width: 156, height: 12, rx: 6, fill: "#e8a800" }, head); }
+  if (p.hat === "scarf") el("path", { d: "M -70 -260 Q -74 -350 0 -352 Q 74 -350 70 -260 Q 60 -320 0 -322 Q -60 -320 -70 -260 Z", fill: "#3f7fbf" }, head);
+  return outer;
+}
+// mood(tl, id, m, t): face take with anticipation; m = happy | shock | sad | angry | grin | neutral
+function mood(tl, id, m, t) {
+  const mouths = { happy: "mSmile", neutral: "mSmile", shock: "mO", sad: "mFrown", angry: "mFrown", grin: "mGrin" };
+  ["mSmile", "mO", "mFrown", "mGrin"].forEach((k) => tl.set(`#${id}-${k}`, { opacity: k === mouths[m] ? 1 : 0 }, t));
+  const brow = { happy: [0, 0, 0], neutral: [0, 0, 0], grin: [-4, 0, 0], shock: [-16, 0, 0], sad: [4, -14, 14], angry: [6, 16, -16] }[m];
+  tl.to(`#${id}-browL`, { y: brow[0], rotation: brow[1], svgOrigin: "-24 -308", duration: 0.18, ease: "back.out(3)" }, t);
+  tl.to(`#${id}-browR`, { y: brow[0], rotation: brow[2], svgOrigin: "24 -308", duration: 0.18, ease: "back.out(3)" }, t);
+  const es = { shock: 1.3, happy: 1, neutral: 1, grin: 0.9, sad: 0.95, angry: 0.85 }[m];
+  tl.to(`#${id}-eyes`, { scale: es, svgOrigin: "0 -280", duration: 0.18, ease: "back.out(3)" }, t);
+  // squash-and-settle take on the head
+  tl.to(`#${id}-head`, { scaleY: 0.94, svgOrigin: "0 -200", duration: 0.08, ease: "power2.in" }, t - 0.08);
+  tl.to(`#${id}-head`, { scaleY: 1.04, duration: 0.14, ease: "back.out(3)" }, t);
+  tl.to(`#${id}-head`, { scaleY: 1, duration: 0.2, ease: "power2.out" }, t + 0.14);
+}
+// walk(tl, id, t0, t1, step): a little bob while moving
+function walk(tl, id, t0, t1, step) {
+  const n = Math.max(1, Math.floor((t1 - t0) / (step * 2)));
+  tl.fromTo(`#${id}`, { y: 0 }, { y: -10, duration: step, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1, immediateRender: false }, t0);
+}
+// Vesuvius: two-peaked mountain (Somma + cone); returns group
+function vesuvius(parent, id, o) {
+  const p = Object.assign({ x: 540, y: 1000, s: 1, fill: "#6f7f5a", shade: "#4f5f3f", snow: false }, o);
+  const g = el("g", { id, transform: `translate(${p.x} ${p.y}) scale(${p.s})` }, parent);
+  el("path", { d: "M -620 0 Q -420 -200 -250 -330 Q -170 -380 -120 -350 Q -60 -420 20 -440 Q 120 -420 200 -330 Q 380 -170 620 0 Z", fill: p.fill }, g);
+  el("path", { d: "M -120 -350 Q -60 -420 20 -440 Q 120 -420 200 -330 Q 120 -360 40 -300 Q -40 -330 -120 -350 Z", fill: p.shade, opacity: 0.6 }, g);
+  return g;
+}
+// a Roman house block with a terracotta roof
+function house(parent, x, y, w, h, wall, roof) {
+  const g = el("g", { transform: `translate(${x} ${y})` }, parent);
+  el("rect", { x: -w / 2, y: -h, width: w, height: h, fill: wall }, g);
+  el("path", { d: `M ${-w / 2 - 8} ${-h} L 0 ${-h - w * 0.28} L ${w / 2 + 8} ${-h} Z`, fill: roof }, g);
+  el("rect", { x: -w * 0.12, y: -h * 0.55, width: w * 0.24, height: h * 0.55, fill: "#5a3418" }, g);
+  return g;
+}
+// a fluted column
+function column(parent, x, y, h, fill) {
+  const g = el("g", { transform: `translate(${x} ${y})` }, parent);
+  el("rect", { x: -20, y: -h, width: 40, height: h, fill }, g);
+  el("rect", { x: -28, y: -h - 14, width: 56, height: 16, rx: 4, fill }, g);
+  el("rect", { x: -26, y: -10, width: 52, height: 12, rx: 3, fill }, g);
+  el("path", { d: `M -8 ${-h + 6} V -14 M 8 ${-h + 6} V -14`, stroke: "rgba(0,0,0,.12)", "stroke-width": 4 }, g);
+  return g;
+}
+// puffy cloud made of circles
+function puff(parent, id, cx, cy, r, fill, n, seed) {
+  const g = el("g", { id }, parent);
+  const R = rng(seed);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    el("circle", { cx: cx + Math.cos(a) * r * 0.6 * (0.7 + R() * 0.5), cy: cy + Math.sin(a) * r * 0.35, r: r * (0.45 + R() * 0.3), fill }, g);
+  }
+  el("circle", { cx, cy, r: r * 0.7, fill }, g);
+  return g;
+}
+
+    const D = 8.72; const V0 = 0.2; const VEND = 8.27;
+    const W = {"em": 0.2, "setenta": 0.385, "e": 0.9, "nove": 1.085, "o": 1.535, "vesuvio": 1.72, "explodiu": 2.235, "uma": 3.01, "coluna": 3.36, "de": 3.875, "fumaca": 4.06, "subiu": 4.575, "mais": 4.925, "de_2": 5.11, "trinta": 5.295, "quilometros": 5.645, "e_2": 6.425, "comecou": 6.61, "a": 7.125, "chover": 7.31, "pedra": 7.66, "emsetenta": 0.2, "setentae": 0.385, "enove": 0.9, "noveo": 1.085, "ovesuvio": 1.535, "vesuvioexplodiu": 1.72, "explodiuuma": 2.235, "umacoluna": 3.01, "colunade": 3.36, "defumaca": 3.875, "fumacasubiu": 4.06, "subiumais": 4.575, "maisde": 4.925, "detrinta": 5.11, "trintaquilometros": 5.295, "quilometrose": 5.645, "ecomecou": 6.425, "comecoua": 6.61, "achover": 7.125, "choverpedra": 7.31};
+    const WE = {"em": 0.365, "setenta": 0.88, "e": 1.065, "nove": 1.415, "o": 1.7, "vesuvio": 2.215, "explodiu": 2.73, "uma": 3.34, "coluna": 3.855, "de": 4.04, "fumaca": 4.555, "subiu": 4.905, "mais": 5.09, "de_2": 5.275, "trinta": 5.625, "quilometros": 6.305, "e_2": 6.59, "comecou": 7.105, "a": 7.29, "chover": 7.64, "pedra": 7.99, "emsetenta": 0.88, "setentae": 1.065, "enove": 1.415, "noveo": 1.7, "ovesuvio": 2.215, "vesuvioexplodiu": 2.73, "explodiuuma": 3.34, "umacoluna": 3.855, "colunade": 4.04, "defumaca": 4.555, "fumacasubiu": 4.905, "subiumais": 5.09, "maisde": 5.275, "detrinta": 5.625, "trintaquilometros": 6.305, "quilometrose": 6.59, "ecomecou": 7.105, "comecoua": 7.29, "achover": 7.64, "choverpedra": 7.99};
+    vesuvius(document.getElementById("s4-vesWrap"), "s4-ves", { x: 540, y: 970, s: 1.2, fill: "#6f7a5a", shade: "#4a5a3a" });
+    const F = document.getElementById("s4-forum");
+    el("rect", { x: 140, y: 1000, width: 800, height: 60, fill: "url(#s4-stone)" }, F);
+    [200, 330, 460, 620, 750, 880].forEach((x) => column(F, x, 1000, 210, "#efe4cc"));
+    el("path", { d: "M 120 790 L 540 690 L 960 790 Z", fill: "#e8dcc0" }, F);
+    el("rect", { x: 120, y: 782, width: 840, height: 20, fill: "#d8c8a4" }, F);
+    const PL = document.getElementById("s4-plume");
+    const R = rng(79);
+    for (let i = 0; i < 14; i++) {
+      const y = 400 - i * 150, w = 90 + i * 22;
+      const g = puff(PL, `s4-p${i}`, 564 + (R() - 0.5) * 60, y, w, i % 2 ? "#5a524e" : "#6e6560", 7, 10 + i);
+      g.setAttribute("opacity", "0");
+    }
+    puff(PL, "s4-top", 564, -1750, 520, "#4a4240", 9, 99).setAttribute("opacity", "0");
+    const PE = document.getElementById("s4-people");
+    person(PE, "s4-a", { x: 260, y: 1420, s: 0.95, outfit: "#fbf8f0", trim: "#6b2a7a", hairColor: "#2a1a10" });
+    person(PE, "s4-b", { x: 780, y: 1440, s: 0.9, outfit: "#3f7fbf", trim: "#e8b04a", hair: "bun", hairColor: "#4a2a14", skin: "#c98b5e" });
+    [["s4-a", "#f4efe2"], ["s4-b", "#e8d0a8"]].forEach(([id, c]) => {
+      const pil = el("g", { id: `${id}-pillow`, opacity: 0 }, document.getElementById(`${id}-head`));
+      el("rect", { x: -80, y: -380, width: 160, height: 46, rx: 22, fill: c }, pil);
+    });
+    const RA = document.getElementById("s4-rain");
+    const R2 = rng(1979);
+    for (let i = 0; i < 80; i++) el("circle", { cx: (R2() * 1500 - 200).toFixed(0), cy: (R2() * 2000 - 2100).toFixed(0), r: (5 + R2() * 12).toFixed(1) }, RA);
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-cam", { scale: 1.08, x: 0, y: 0, transformOrigin: "540px 1000px" }, { scale: 1.0, duration: W.explodiu, ease: "sine.out" }, 0);
+    mood(tl, "s4-a", "happy", 0.2);
+    // BOOM
+    tl.fromTo("#s4-flash", { opacity: 0.95 }, { opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, W.explodiu);
+    tl.fromTo("#s4-ring", { opacity: 1, scale: 0.3, svgOrigin: "564 460" }, { opacity: 0, scale: 9, duration: 0.8, ease: "power2.out", immediateRender: false }, W.explodiu);
+    tl.to("#s4-cap", { x: 260, y: -900, rotation: 220, svgOrigin: "564 470", duration: 1.0, ease: "power2.out" }, W.explodiu);
+    tl.fromTo("#s4-glow", { opacity: 0, scale: 0.5, svgOrigin: "564 450" }, { opacity: 1, scale: 1.2, duration: 0.5, ease: "expo.out" }, W.explodiu);
+    [0, 1, 2, 3, 4, 5].forEach((i) => tl.to("#s4-cam > svg", { x: i % 2 ? 14 : -14, y: i % 2 ? -8 : 8, duration: 0.05, ease: "none" }, W.explodiu + i * 0.05));
+    tl.to("#s4-cam > svg", { x: 0, y: 0, duration: 0.05 }, W.explodiu + 0.3);
+    mood(tl, "s4-a", "shock", W.explodiu + 0.1);
+    mood(tl, "s4-b", "shock", W.explodiu + 0.2);
+    // the column climbs: camera pulls up and out
+    const tc = W.coluna - 0.1, tTop = Math.max(tc + 1.2, W.quilometros);
+    for (let i = 0; i < 14; i++) tl.fromTo(`#s4-p${i}`, { opacity: 0, scale: 0.2, svgOrigin: `564 ${400 - i * 150}` }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, tc + (i / 14) * (tTop - tc));
+    tl.fromTo("#s4-top", { opacity: 0, scale: 0.2, svgOrigin: "564 -1650" }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, tTop - 0.1);
+    tl.to("#s4-cam", { scale: 0.42, y: 1150, duration: tTop - tc + 0.3, ease: "power2.inOut" }, tc);
+    tl.fromTo("#s4-alt", { opacity: 0 }, { opacity: 1, duration: 0.3 }, tc + 0.2);
+    tl.fromTo("#s4-altFill", { scaleY: 0, svgOrigin: "938 560" }, { scaleY: 1, duration: tTop - tc, ease: "power1.inOut" }, tc + 0.2);
+    tl.fromTo("#s4-30", { scale: 0.3, opacity: 0, svgOrigin: "900 -1620" }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, W.trinta);
+    tl.fromTo("#s4-bolts", { opacity: 0 }, { opacity: 1, duration: 0.06, yoyo: true, repeat: 5, ease: "none" }, W.quilometros);
+    // darkness and the rain of stones
+    tl.to("#s4-night", { opacity: 0.9, duration: 0.8, ease: "power1.inOut" }, W.comecou - 0.4);
+    tl.to("#s4-cam", { scale: 1.0, y: 0, duration: 0.7, ease: "power3.inOut" }, W.comecou - 0.3);
+    tl.to("#s4-alt", { opacity: 0, duration: 0.3 }, W.comecou - 0.3);
+    tl.fromTo("#s4-rain", { x: 0, y: 0 }, { x: 260, y: 2300, duration: Math.max(1.2, D - W.chover + 0.2), ease: "none" }, W.chover - 0.3);
+    tl.set(["#s4-a-pillow", "#s4-b-pillow"], { opacity: 1 }, W.chover);
+    tl.to("#s4-a-armL", { rotation: 150, svgOrigin: "-56 -192", duration: 0.2, ease: "back.out(2)" }, W.chover);
+    tl.to("#s4-b-armR", { rotation: -150, svgOrigin: "56 -192", duration: 0.2, ease: "back.out(2)" }, W.chover);
+    tl.to("#s4-a", { x: -420, duration: Math.max(0.8, D - W.chover), ease: "power1.in" }, W.chover + 0.1);
+    tl.to("#s4-b", { x: 420, duration: Math.max(0.8, D - W.chover), ease: "power1.in" }, W.chover + 0.1);
+    walk(tl, "s4-a", W.chover + 0.1, D, 0.12);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

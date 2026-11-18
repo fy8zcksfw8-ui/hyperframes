@@ -1,0 +1,116 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #8fd0f2; }
+    #s2-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s2-cam svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div id="s2-cam">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="s2-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3f9ae0" />
+            <stop offset="0.45" stop-color="#a8ddf7" />
+            <stop offset="0.6" stop-color="#ffeec8" />
+          </linearGradient>
+          <linearGradient id="s2-road" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8a8278" />
+            <stop offset="1" stop-color="#5f5850" />
+          </linearGradient>
+          <linearGradient id="s2-marble" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbf6ec" />
+            <stop offset="1" stop-color="#d9cdb8" />
+          </linearGradient>
+        </defs>
+        <rect x="-400" y="-300" width="2200" height="1500" fill="url(#s2-sky)" />
+        <g fill="#ffffff" opacity="0.9"><ellipse cx="160" cy="600" rx="120" ry="30" /><ellipse cx="210" cy="580" rx="70" ry="36" /><ellipse cx="1120" cy="560" rx="130" ry="32" /></g>
+        <g id="s2-vesWrap"></g>
+        <!-- vineyard rows on the slope -->
+        <g stroke="#3f7a2a" stroke-width="6" stroke-linecap="round" opacity="0.7">
+          <path d="M 560 860 Q 700 830 860 860 M 520 900 Q 700 870 900 900 M 480 940 Q 700 910 940 940" />
+        </g>
+        <!-- amphitheatre (pops in) -->
+        <g id="s2-amphi">
+          <ellipse cx="80" cy="960" rx="220" ry="70" fill="#c9a06a" />
+          <ellipse cx="80" cy="940" rx="220" ry="60" fill="#e0bc84" />
+          <ellipse cx="80" cy="950" rx="150" ry="36" fill="#d9b070" />
+          <g fill="#9a7444"><rect x="-120" y="930" width="16" height="40" /><rect x="-60" y="934" width="16" height="40" /><rect x="0" y="936" width="16" height="40" /><rect x="60" y="936" width="16" height="40" /><rect x="120" y="934" width="16" height="40" /><rect x="180" y="930" width="16" height="40" /></g>
+          <g id="s2-glad"><rect x="70" y="900" width="18" height="34" rx="6" fill="#c8262c" /><circle cx="79" cy="892" r="10" fill="#d9b048" /><path id="s2-sword" d="M 88 908 L 110 880" stroke="#e8e8f0" stroke-width="5" stroke-linecap="round" /></g>
+        </g>
+        <!-- baths with a dome and steam (pop in) -->
+        <g id="s2-baths">
+          <rect x="1000" y="880" width="260" height="120" fill="#f2e2c4" />
+          <path d="M 1040 880 Q 1130 760 1220 880 Z" fill="#e0c89a" />
+          <g fill="#7a5a3a"><rect x="1030" y="920" width="30" height="80" rx="14" /><rect x="1115" y="920" width="30" height="80" rx="14" /><rect x="1200" y="920" width="30" height="80" rx="14" /></g>
+          <g id="s2-steam" fill="#ffffff" opacity="0.8"><circle cx="1100" cy="760" r="26" /><circle cx="1130" cy="720" r="20" /><circle cx="1160" cy="690" r="16" /></g>
+        </g>
+        <!-- street houses -->
+        <g id="s2-houses"></g>
+        <!-- road with raised stepping stones -->
+        <rect x="-400" y="1040" width="2200" height="260" fill="url(#s2-road)" />
+        <rect x="-400" y="1020" width="2200" height="28" fill="#c9b494" />
+        <g fill="#b8ac98"><ellipse cx="300" cy="1150" rx="46" ry="22" /><ellipse cx="400" cy="1150" rx="46" ry="22" /><ellipse cx="500" cy="1150" rx="46" ry="22" /></g>
+        <g stroke="#4a443e" stroke-width="5" opacity="0.6"><path d="M -400 1110 H 1800 M -400 1210 H 1800" /></g>
+        <rect x="-400" y="1290" width="2200" height="700" fill="#c9b494" />
+        <!-- walkers -->
+        <g id="s2-people"></g>
+        <!-- thermopolium counter (slides in) -->
+        <g id="s2-thermo">
+          <rect x="560" y="760" width="560" height="60" fill="#a3271f" />
+          <text x="840" y="804" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="34" fill="#ffd400">THERMOPOLIVM</text>
+          <rect x="580" y="820" width="520" height="240" fill="#e8b04a" opacity="0.35" />
+          <g id="s2-vendorWrap"></g>
+          <path d="M 560 1000 L 1120 1000 L 1120 1200 L 560 1200 Z" fill="url(#s2-marble)" />
+          <rect x="550" y="985" width="580" height="26" rx="6" fill="#ece2cc" />
+          <g fill="#3a2a1a"><ellipse cx="660" cy="998" rx="40" ry="10" /><ellipse cx="800" cy="998" rx="40" ry="10" /><ellipse cx="940" cy="998" rx="40" ry="10" /></g>
+          <!-- painted duck and rooster on the counter -->
+          <g transform="translate(700 1100)"><ellipse cx="0" cy="0" rx="40" ry="22" fill="#2f8a5a" /><circle cx="34" cy="-18" r="14" fill="#2f8a5a" /><path d="M 46 -18 l 16 4 l -16 4 Z" fill="#e8a020" /></g>
+          <g transform="translate(940 1100)"><ellipse cx="0" cy="0" rx="34" ry="24" fill="#c8262c" /><circle cx="-28" cy="-24" r="12" fill="#c8262c" /><path d="M -30 -38 l 6 -12 l 6 12 Z" fill="#e8322b" /><path d="M 20 -10 q 30 -30 40 10" stroke="#1d6b3a" stroke-width="10" fill="none" /></g>
+          <g id="s2-pots" fill="#ffffff" opacity="0.85"><circle cx="660" cy="960" r="16" /><circle cx="680" cy="930" r="12" /><circle cx="800" cy="960" r="16" /><circle cx="820" cy="926" r="12" /></g>
+        </g>
+        <g id="s2-custWrap"></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    /*@@SHARED@@*/
+    /*@@WORDS@@*/
+    vesuvius(document.getElementById("s2-vesWrap"), "s2-ves", { x: 700, y: 1000, s: 0.9, fill: "#6f9a5a", shade: "#4f7a3f" });
+    const H = document.getElementById("s2-houses");
+    [[-200, "#e8b04a"], [-20, "#a3271f"], [160, "#f2e2c4"], [340, "#d9643a"], [520, "#e8b04a"], [700, "#a3271f"], [880, "#f2e2c4"], [1060, "#d9643a"], [1240, "#e8b04a"]].forEach(([x, c]) => house(H, x, 1030, 170, 140 + ((x / 20) % 3) * 20, c, "#c0502a"));
+    const P = document.getElementById("s2-people");
+    person(P, "s2-toga", { x: -120, y: 1240, s: 0.8, outfit: "#fbf8f0", trim: "#6b2a7a", hair: "short", hairColor: "#2a1a10", hat: "laurel" });
+    person(P, "s2-lady", { x: 1300, y: 1250, s: 0.78, outfit: "#3f7fbf", trim: "#e8b04a", hair: "bun", hairColor: "#4a2a14", skin: "#c98b5e", flip: true });
+    const amph = el("g", {}, document.getElementById("s2-lady-head"));
+    el("path", { d: "M -30 -350 Q -40 -420 0 -430 Q 40 -420 30 -350 Z", fill: "#c8742c" }, amph);
+    el("rect", { x: -10, y: -450, width: 20, height: 24, fill: "#c8742c" }, amph);
+    person(document.getElementById("s2-vendorWrap"), "s2-vendor", { x: 840, y: 1100, s: 0.75, outfit: "#f4efe2", trim: "#a3271f", hair: "curly", hairColor: "#1a1010", skin: "#8a5a3a" });
+    person(document.getElementById("s2-custWrap"), "s2-cust", { x: 380, y: 1320, s: 1.05, outfit: "#e8b04a", trim: "#a3271f", hair: "short", hairColor: "#5a3a1a", skin: "#e8b08a" });
+    const bread = el("g", { id: "s2-bread" }, document.getElementById("s2-cust-armR"));
+    el("ellipse", { cx: 80, cy: -110, rx: 34, ry: 14, fill: "#e8b060" }, bread);
+
+    const tl = gsap.timeline({ paused: true });
+    // travelling along the street
+    tl.fromTo("#s2-cam", { x: 120, scale: 1.06, transformOrigin: "540px 1000px" }, { x: -160, scale: 1.0, duration: D, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s2-toga", { x: 0 }, { x: 560, duration: D, ease: "none" }, 0);
+    tl.fromTo("#s2-lady", { x: 0 }, { x: 520, duration: D, ease: "none" }, 0);
+    walk(tl, "s2-toga", 0, D, 0.24);
+    walk(tl, "s2-lady", 0.1, D, 0.26);
+    tl.fromTo("#s2-steam", { y: 0, opacity: 0 }, { y: -60, opacity: 0.85, duration: 1.0, ease: "power1.out", repeat: 3 }, 0);
+    // amphitheatre and baths pop up on cue
+    tl.fromTo("#s2-amphi", { scale: 0, svgOrigin: "80 980" }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, W.anfiteatro - 0.1);
+    tl.fromTo("#s2-sword", { rotation: 0, svgOrigin: "88 908" }, { rotation: -60, duration: 0.2, ease: "back.out(3)", yoyo: true, repeat: 3 }, W.anfiteatro + 0.3);
+    tl.fromTo("#s2-baths", { scale: 0, svgOrigin: "1130 1000" }, { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, W.termas - 0.1);
+    // the street-food counter slides in
+    tl.fromTo("#s2-thermo", { x: 900 }, { x: 0, duration: 0.5, ease: "expo.out" }, W.oitenta - 0.15);
+    tl.fromTo("#s2-pots", { y: 0, opacity: 0.2 }, { y: -40, opacity: 0.9, duration: 0.7, ease: "power1.out", repeat: 3 }, W.oitenta);
+    mood(tl, "s2-vendor", "grin", W.lanchonetes);
+    tl.fromTo("#s2-vendor-armR", { rotation: 0, svgOrigin: "56 -192" }, { rotation: -70, duration: 0.25, ease: "back.out(2)", yoyo: true, repeat: 1 }, W.lanchonetes);
+    // the customer takes a bite of ancient fast food
+    tl.fromTo("#s2-cust", { y: 900 }, { y: 0, duration: 0.45, ease: "back.out(1.6)" }, W.de_3 - 0.1);
+    tl.to("#s2-cust-armR", { rotation: -95, svgOrigin: "56 -192", duration: 0.3, ease: "back.out(2)" }, W.rua);
+    mood(tl, "s2-cust", "grin", W.rua + 0.3);
+    tl.to("#s2-cust-head", { rotation: -6, svgOrigin: "0 -200", duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 }, W.rua + 0.4);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

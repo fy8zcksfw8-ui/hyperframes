@@ -1,0 +1,168 @@
+{
+  "voice_note": "Narração pt-BR, masculina jovem, ritmo acelerado de storytelling viral. Números por extenso no texto falado; as legendas mostram os dígitos (campo display).",
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Essa cidade ficou enterrada por mais de mil e seiscentos anos... e quando acharam, ainda tinha pão no forno!",
+      "display": [
+        [
+          "mil e seiscentos",
+          "1.600"
+        ]
+      ],
+      "keys": [
+        "enterrada",
+        "1.600",
+        "pão",
+        "forno!"
+      ],
+      "title": "PÃO DE<br><b>2.000 ANOS</b>?! 😱"
+    },
+    {
+      "id": "s2",
+      "text": "Pompeia era uma cidade romana cheia de vida, com anfiteatro, termas e mais de oitenta lanchonetes de rua!",
+      "display": [
+        [
+          "oitenta",
+          "80"
+        ]
+      ],
+      "keys": [
+        "Pompeia",
+        "romana",
+        "80",
+        "lanchonetes"
+      ],
+      "title": "<b>+80</b> FAST FOODS<br>ROMANOS 🍷"
+    },
+    {
+      "id": "s3",
+      "text": "Os romanos plantavam uva na montanha ao lado... e ninguém desconfiava que ela era um vulcão.",
+      "display": [],
+      "keys": [
+        "uva",
+        "montanha",
+        "ninguém",
+        "vulcão."
+      ],
+      "title": "O VULCÃO<br><b>ESCONDIDO</b> 🌋"
+    },
+    {
+      "id": "s4",
+      "text": "Em setenta e nove, o Vesúvio explodiu! Uma coluna de fumaça subiu mais de trinta quilômetros, e começou a chover pedra.",
+      "display": [
+        [
+          "setenta e nove,",
+          "79,"
+        ],
+        [
+          "trinta quilômetros,",
+          "30 KM,"
+        ]
+      ],
+      "keys": [
+        "79,",
+        "Vesúvio",
+        "explodiu!",
+        "30 KM,",
+        "pedra."
+      ],
+      "title": "<b>79 d.C.</b> –<br>O CÉU DESABOU 🌋"
+    },
+    {
+      "id": "s5",
+      "text": "O jovem Plínio assistiu de longe e escreveu o primeiro relato de uma erupção. O tio dele foi ajudar de barco... e nunca voltou.",
+      "display": [],
+      "keys": [
+        "Plínio",
+        "primeiro",
+        "relato",
+        "nunca",
+        "voltou."
+      ],
+      "title": "O 1º RELATO DE<br>UMA <b>ERUPÇÃO</b> ✍️"
+    },
+    {
+      "id": "s6",
+      "text": "Depois, uma nuvem de gás a centenas de graus desceu a montanha mais rápido que um carro, e Pompeia sumiu sob até seis metros de cinzas.",
+      "display": [
+        [
+          "seis metros",
+          "6 METROS"
+        ]
+      ],
+      "keys": [
+        "centenas",
+        "graus",
+        "carro,",
+        "6 METROS"
+      ],
+      "title": "ATÉ <b>6 METROS</b><br>DE CINZAS ☁️"
+    },
+    {
+      "id": "s7",
+      "text": "Ela ficou esquecida até mil setecentos e quarenta e oito. Lá dentro: pinturas, pichações... e o tal pão no forno.",
+      "display": [
+        [
+          "mil setecentos e quarenta e oito.",
+          "1748."
+        ]
+      ],
+      "keys": [
+        "esquecida",
+        "1748.",
+        "pichações...",
+        "pão",
+        "forno."
+      ],
+      "title": "<b>1748</b> –<br>ACHARAM POMPEIA 🏛️"
+    },
+    {
+      "id": "s8",
+      "text": "Depois, Giuseppe Fiorelli encheu de gesso os buracos deixados nas cinzas... e as pessoas de Pompeia reapareceram, congeladas no último instante.",
+      "display": [],
+      "keys": [
+        "Fiorelli",
+        "gesso",
+        "buracos",
+        "congeladas"
+      ],
+      "title": "CONGELADOS<br>NO <b>TEMPO</b> ⏳"
+    },
+    {
+      "id": "s9",
+      "text": "E tem mais: uma inscrição achada em dois mil e dezoito sugere que a data dos livros pode estar errada: talvez não agosto... mas outubro.",
+      "display": [
+        [
+          "dois mil e dezoito",
+          "2018"
+        ]
+      ],
+      "keys": [
+        "inscrição",
+        "2018",
+        "errada:",
+        "agosto...",
+        "outubro."
+      ],
+      "title": "A DATA ESTAVA<br><b>ERRADA</b>?! 🤯"
+    },
+    {
+      "id": "s10",
+      "text": "E o mais louco: um terço de Pompeia ainda está enterrado... O que será que tem lá embaixo?",
+      "display": [
+        [
+          "um terço",
+          "1/3"
+        ]
+      ],
+      "keys": [
+        "louco:",
+        "1/3",
+        "enterrado...",
+        "embaixo?"
+      ],
+      "title": "<b>1/3</b> AINDA<br>ENTERRADO 👀"
+    }
+  ]
+}

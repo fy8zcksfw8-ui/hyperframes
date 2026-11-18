@@ -1,0 +1,86 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "dur": 7.425,
+   "v0": 0.2,
+   "vdur": 6.775,
+   "real": false
+  },
+  {
+   "id": "s2",
+   "start": 7.425,
+   "dur": 7.245,
+   "v0": 0.2,
+   "vdur": 6.595,
+   "real": false
+  },
+  {
+   "id": "s3",
+   "start": 14.67,
+   "dur": 6.605,
+   "v0": 0.2,
+   "vdur": 5.955,
+   "real": false
+  },
+  {
+   "id": "s4",
+   "start": 21.275,
+   "dur": 8.72,
+   "v0": 0.2,
+   "vdur": 8.07,
+   "real": false
+  },
+  {
+   "id": "s5",
+   "start": 29.995,
+   "dur": 9.17,
+   "v0": 0.2,
+   "vdur": 8.52,
+   "real": false
+  },
+  {
+   "id": "s6",
+   "start": 39.165,
+   "dur": 8.56,
+   "v0": 0.2,
+   "vdur": 7.91,
+   "real": false
+  },
+  {
+   "id": "s7",
+   "start": 47.725,
+   "dur": 8.46,
+   "v0": 0.2,
+   "vdur": 7.81,
+   "real": false
+  },
+  {
+   "id": "s8",
+   "start": 56.185,
+   "dur": 9.38,
+   "v0": 0.2,
+   "vdur": 8.73,
+   "real": false
+  },
+  {
+   "id": "s9",
+   "start": 65.565,
+   "dur": 9.615,
+   "v0": 0.2,
+   "vdur": 8.965,
+   "real": false
+  },
+  {
+   "id": "s10",
+   "start": 75.18,
+   "dur": 7.025,
+   "v0": 0.2,
+   "vdur": 5.925,
+   "real": false
+  }
+ ],
+ "end_card": 82.205,
+ "total": 84.805
+}

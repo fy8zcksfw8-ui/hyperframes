@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e8c890; }
+    #s9-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s9-cam svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="s9" data-width="1080" data-height="1920">
+    <div id="s9-cam">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="s9-wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2dcb0" />
+            <stop offset="1" stop-color="#d9b47a" />
+          </linearGradient>
+          <linearGradient id="s9-page" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffaf0" />
+            <stop offset="1" stop-color="#efe2c4" />
+          </linearGradient>
+        </defs>
+        <rect x="-300" y="-300" width="1680" height="2600" fill="url(#s9-wall)" />
+        <g stroke="#c49a5a" stroke-width="3" opacity="0.5"><path d="M -300 620 H 1380 M -300 1240 H 1380" /></g>
+        <!-- charcoal inscription -->
+        <g id="s9-insc">
+          <path id="s9-chars" d="M 210 760 l 50 80 M 260 760 l -50 80 M 290 760 l 25 80 l 25 -80 M 370 760 v 80 M 450 760 v 80 M 450 800 l 45 -40 M 450 800 l 45 40 M 560 840 v -80 l 50 80 v -80 M 680 800 a 30 40 0 1 0 0.1 0 M 760 760 l 25 80 l 25 -80" stroke="#1d1a18" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <circle id="s9-ring" cx="510" cy="800" r="330" fill="none" stroke="#c8262c" stroke-width="10" opacity="0" />
+        </g>
+        <g id="s9-archWrap"></g>
+        <!-- the history book -->
+        <g transform="translate(0 -360)"><g id="s9-book" opacity="0">
+          <path d="M 140 1000 Q 340 960 540 1000 Q 740 960 940 1000 L 940 1400 Q 740 1360 540 1400 Q 340 1360 140 1400 Z" fill="#7a2a1e" />
+          <path d="M 160 990 Q 340 950 530 990 L 530 1380 Q 340 1340 160 1380 Z" fill="url(#s9-page)" />
+          <path d="M 550 990 Q 740 950 920 990 L 920 1380 Q 740 1340 550 1380 Z" fill="url(#s9-page)" />
+          <text x="345" y="1150" text-anchor="middle" font-family="Playfair Display, serif" font-weight="900" font-size="68" fill="#3a2010">24</text>
+          <text id="s9-ago" x="345" y="1230" text-anchor="middle" font-family="Playfair Display, serif" font-weight="900" font-size="54" fill="#3a2010">AGOSTO</text>
+          <text x="345" y="1300" text-anchor="middle" font-family="Playfair Display, serif" font-weight="900" font-size="44" fill="#6a4a2a">79 d.C.</text>
+          <g stroke="#b8a888" stroke-width="6" stroke-linecap="round"><path d="M 600 1090 h 270 M 600 1140 h 240 M 600 1190 h 270 M 600 1240 h 200 M 600 1290 h 250" /></g>
+          <g id="s9-q" opacity="0"><circle cx="760" cy="1180" r="110" fill="#c8262c" /><text x="760" y="1236" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="160" fill="#ffffff">?</text></g>
+        </g></g>
+        <!-- calendar: AGOSTO tears away to OUTUBRO -->
+        <g transform="translate(0 -380)"><g id="s9-cal" opacity="0">
+          <rect x="300" y="960" width="480" height="440" rx="24" fill="#ffffff" stroke="#3a2010" stroke-width="8" />
+          <rect x="300" y="960" width="480" height="110" rx="24" fill="#c8262c" />
+          <text x="540" y="1036" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="60" fill="#ffffff">OUTUBRO</text>
+          <text x="540" y="1270" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="190" fill="#3a2010">24</text>
+          <g id="s9-calTop">
+            <rect x="300" y="960" width="480" height="440" rx="24" fill="#ffffff" stroke="#3a2010" stroke-width="8" />
+            <rect x="300" y="960" width="480" height="110" rx="24" fill="#2f6a8a" />
+            <text x="540" y="1036" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="60" fill="#ffffff">AGOSTO</text>
+            <text x="540" y="1270" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="190" fill="#3a2010">24</text>
+          </g>
+        </g></g>
+        <g id="s9-leaves" fill="#d9642a"><path d="M 200 900 q 30 -30 60 0 q -30 30 -60 0 Z" /><path d="M 820 860 q 30 -30 60 0 q -30 30 -60 0 Z" fill="#e8a020" /><path d="M 520 820 q 30 -30 60 0 q -30 30 -60 0 Z" fill="#a8401a" /><path d="M 700 760 q 30 -30 60 0 q -30 30 -60 0 Z" /></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    /*@@SHARED@@*/
+    /*@@WORDS@@*/
+    person(document.getElementById("s9-archWrap"), "s9-arch", { x: 880, y: 1420, s: 1.0, outfit: "#d9a050", trim: "#5a3418", hat: "hardhat", hair: "long", hairColor: "#5a3418", skin: "#c98b5e", flip: true });
+    const mag = el("g", { id: "s9-mag" }, document.getElementById("s9-arch-armR"));
+    el("circle", { cx: 70, cy: -150, r: 34, fill: "rgba(200,240,255,.5)", stroke: "#3a2a1a", "stroke-width": 8 }, mag);
+    el("rect", { x: 66, y: -116, width: 10, height: 40, rx: 5, fill: "#3a2a1a" }, mag);
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s9-cam", { scale: 1.12, x: 20, transformOrigin: "540px 900px" }, { scale: 1.0, x: 0, duration: W.livros, ease: "sine.inOut" }, 0);
+    // the charcoal letters appear, the archaeologist finds them
+    tl.fromTo("#s9-chars", { strokeDasharray: 1400, strokeDashoffset: 1400 }, { strokeDashoffset: 0, duration: Math.max(0.7, W.achada - W.uma), ease: "power1.inOut" }, W.uma);
+    tl.fromTo("#s9-arch", { x: -400 }, { x: 0, duration: 0.45, ease: "back.out(1.5)" }, W.achada - 0.3);
+    tl.to("#s9-arch-armR", { rotation: -120, svgOrigin: "56 -192", duration: 0.3, ease: "back.out(2)" }, W.achada);
+    mood(tl, "s9-arch", "shock", W.achada + 0.1);
+    tl.fromTo("#s9-ring", { opacity: 0, scale: 1.3, svgOrigin: "510 800" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, W.dois);
+    // the books say August...
+    tl.fromTo("#s9-book", { opacity: 0, y: 200, scale: 0.7, svgOrigin: "540 1200" }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, W.livros - 0.2);
+    tl.to("#s9-ring", { opacity: 0, duration: 0.2 }, W.livros);
+    tl.to("#s9-insc", { opacity: 0, y: -120, duration: 0.3, ease: "power2.in" }, W.livros - 0.25);
+    tl.fromTo("#s9-q", { opacity: 0, scale: 2.4, svgOrigin: "760 1180" }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.in" }, W.errada);
+    [0, 1, 2, 3].forEach((i) => tl.to("#s9-cam > svg", { x: i % 2 ? 10 : -10, duration: 0.05, ease: "none" }, W.errada + 0.25 + i * 0.05));
+    tl.to("#s9-cam > svg", { x: 0, duration: 0.05 }, W.errada + 0.45);
+    mood(tl, "s9-arch", "grin", W.errada + 0.3);
+    // ...maybe not August, but October
+    tl.to("#s9-book", { opacity: 0, y: 160, duration: 0.25, ease: "power2.in" }, W.talvez - 0.1);
+    tl.fromTo("#s9-cal", { opacity: 0, scale: 0.6, svgOrigin: "540 1180" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, W.talvez);
+    tl.to("#s9-calTop", { rotation: -35, x: -260, y: 700, opacity: 0, svgOrigin: "300 960", duration: 0.55, ease: "power2.in" }, W.mas - 0.05);
+    tl.fromTo("#s9-leaves", { y: -400, rotation: 0, opacity: 0 }, { y: 600, rotation: 40, opacity: 1, duration: 1.6, ease: "none" }, W.outubro - 0.1);
+    mood(tl, "s9-arch", "shock", W.outubro);
+    tl.to("#s9-cam", { scale: 1.1, duration: Math.max(0.4, D - W.outubro), ease: "sine.inOut" }, W.outubro);
+    window.__timelines["s9"] = tl;
+  </script>
+</template>

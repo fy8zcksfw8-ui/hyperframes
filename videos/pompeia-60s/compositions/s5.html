@@ -1,0 +1,251 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #3a2a5a; }
+    #s5-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s5-cam svg { position: absolute; left: 0; top: 0; overflow: visible; }
+    #s5-dim { position: absolute; inset: 0; background: #0a0814; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div id="s5-cam">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="s5-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a1e4a" />
+            <stop offset="0.45" stop-color="#8a3a5a" />
+            <stop offset="0.62" stop-color="#ff8a4a" />
+          </linearGradient>
+          <linearGradient id="s5-sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d9764a" />
+            <stop offset="0.25" stop-color="#4a5a8a" />
+            <stop offset="1" stop-color="#1e2a4a" />
+          </linearGradient>
+          <radialGradient id="s5-lamp" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.9" />
+            <stop offset="1" stop-color="#ffb347" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="s5-scroll" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff3cf" />
+            <stop offset="1" stop-color="#e8cf98" />
+          </linearGradient>
+        </defs>
+        <rect x="-300" y="-300" width="1680" height="1360" fill="url(#s5-sky)" />
+        <!-- distant Vesuvius with the umbrella-pine cloud -->
+        <g id="s5-far">
+          <path d="M 640 1000 Q 760 860 830 820 Q 870 800 900 820 Q 980 880 1120 1000 Z" fill="#3a2a3a" />
+          <circle cx="866" cy="812" r="40" fill="#ff7a2a" opacity="0.7" />
+          <path d="M 850 810 Q 830 600 870 420 Q 900 600 885 810 Z" fill="#3a3236" />
+          <g id="s5-pine" fill="#3a3236"><ellipse cx="870" cy="420" rx="200" ry="70" /><ellipse cx="800" cy="440" rx="110" ry="50" /><ellipse cx="950" cy="440" rx="110" ry="50" /></g>
+        </g>
+        <rect x="-300" y="995" width="1680" height="1100" fill="url(#s5-sea)" />
+        <g stroke="#ffd2a8" stroke-width="4" opacity="0.5" stroke-linecap="round"><path d="M 600 1040 h 90 M 760 1070 h 120 M 900 1030 h 70 M 680 1120 h 80" /></g>
+        <!-- dock -->
+        <rect x="-300" y="1240" width="1680" height="700" fill="#6a4a3a" />
+        <rect x="-300" y="1230" width="1680" height="20" fill="#8a6a4a" />
+        <!-- the galley -->
+        <g id="s5-galley">
+          <path d="M 560 1180 L 820 1180 Q 800 1230 760 1236 L 600 1236 Q 570 1220 560 1180 Z" fill="#5a3418" />
+          <rect x="684" y="1040" width="8" height="140" fill="#3a2010" />
+          <path d="M 640 1050 L 740 1050 L 730 1150 L 650 1150 Z" fill="#c8262c" />
+          <g id="s5-oars" stroke="#3a2010" stroke-width="5"><path d="M 600 1210 l -30 40 M 640 1214 l -30 40 M 680 1216 l -30 40 M 720 1216 l -30 40 M 760 1214 l -30 40" /></g>
+        </g>
+        <!-- terrace table + scroll + lamp -->
+        <g id="s5-pliny"></g>
+        <circle id="s5-lampGlow" cx="430" cy="1060" r="190" fill="url(#s5-lamp)" />
+        <rect x="60" y="1150" width="500" height="40" rx="10" fill="#8a5a2a" />
+        <rect x="90" y="1190" width="30" height="200" fill="#6a4020" /><rect x="500" y="1190" width="30" height="200" fill="#6a4020" />
+        <g id="s5-scrollG">
+          <rect x="120" y="1100" width="300" height="56" rx="10" fill="url(#s5-scroll)" />
+          <rect x="110" y="1094" width="18" height="68" rx="9" fill="#b8862e" /><rect x="412" y="1094" width="18" height="68" rx="9" fill="#b8862e" />
+          <path id="s5-ink" d="M 140 1114 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 M 140 1130 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 M 140 1146 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0" stroke="#3a2010" stroke-width="3" fill="none" />
+        </g>
+        <g id="s5-lamp"><path d="M 410 1150 q 20 -30 50 0 Z" fill="#c8742c" /><path id="s5-flame" d="M 434 1124 q -10 -20 6 -36 q 10 18 -6 36 Z" fill="#ffd27a" /></g>
+        <!-- big scroll insert with the sketch -->
+        <g id="s5-insert" opacity="0">
+          <rect x="140" y="560" width="800" height="420" rx="24" fill="url(#s5-scroll)" stroke="#b8862e" stroke-width="10" />
+          <path id="s5-sketch" d="M 540 900 Q 520 800 540 700 M 540 700 Q 400 690 360 650 Q 420 610 540 620 Q 660 610 720 650 Q 680 690 540 700 M 420 900 Q 480 880 540 840 Q 600 880 660 900" stroke="#3a2010" stroke-width="10" fill="none" stroke-linecap="round" />
+          <circle cx="840" cy="640" r="56" fill="#c8262c" />
+          <text x="840" y="660" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="46" fill="#fff6d8">1º</text>
+        </g>
+        <g id="s5-uncleWrap"></g>
+      </svg>
+    </div>
+    <div id="s5-dim"></div>
+  </div>
+  <script>
+    // Shared drawing helpers, injected into every scene by tools/build.py.
+// Deterministic: no Math.random, no time. Characters are cartoon SVG rigs.
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function rng(seed) {
+  let s = seed % 2147483647;
+  if (s <= 0) s += 2147483646;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+// person(parent, id, {x, y, s, skin, outfit, hair, hairColor, hat, beard, mustache, flip})
+// Ids made: id-body, id-head, id-eyes, id-pupils, id-browL, id-browR,
+// id-mSmile, id-mO, id-mFrown, id-mGrin, id-armL, id-armR, id-handL, id-handR
+function person(parent, id, o) {
+  const p = Object.assign({ x: 0, y: 0, s: 1, skin: "#f2c49b", outfit: "#e8e0cc", hair: "short", hairColor: "#3a2414", hat: null, beard: false, mustache: false, flip: false, legs: "#7a4a2a", trim: "#b8862e" }, o);
+  const outer = el("g", { transform: `translate(${p.x} ${p.y}) scale(${p.flip ? -p.s : p.s} ${p.s})` }, parent);
+  const g = el("g", { id }, outer);
+  const body = el("g", { id: `${id}-body` }, g);
+  el("rect", { x: -40, y: -92, width: 30, height: 92, rx: 12, fill: p.legs }, body);
+  el("rect", { x: 10, y: -92, width: 30, height: 92, rx: 12, fill: p.legs }, body);
+  el("ellipse", { cx: -26, cy: -2, rx: 24, ry: 9, fill: "#5a3418" }, body);
+  el("ellipse", { cx: 26, cy: -2, rx: 24, ry: 9, fill: "#5a3418" }, body);
+  el("path", { d: "M -58 -200 Q 0 -216 58 -200 L 72 -78 Q 0 -66 -72 -78 Z", fill: p.outfit }, body);
+  el("path", { d: "M -66 -112 Q 0 -100 66 -112", stroke: p.trim, "stroke-width": 9, fill: "none" }, body);
+  el("path", { d: "M -24 -204 Q 0 -186 24 -204", stroke: "rgba(0,0,0,.15)", "stroke-width": 5, fill: "none" }, body);
+  const arm = (side) => {
+    const sx = side * 56;
+    const a = el("g", { id: `${id}-arm${side < 0 ? "L" : "R"}` }, g);
+    el("path", { d: `M ${sx} -192 Q ${sx + side * 26} -150 ${sx + side * 18} -104`, stroke: p.outfit, "stroke-width": 30, "stroke-linecap": "round", fill: "none" }, a);
+    el("circle", { id: `${id}-hand${side < 0 ? "L" : "R"}`, cx: sx + side * 18, cy: -100, r: 16, fill: p.skin }, a);
+    return a;
+  };
+  arm(-1);
+  arm(1);
+  const head = el("g", { id: `${id}-head` }, g);
+  el("rect", { x: -14, y: -226, width: 28, height: 28, fill: p.skin }, head);
+  el("ellipse", { cx: -60, cy: -268, rx: 12, ry: 18, fill: p.skin }, head);
+  el("ellipse", { cx: 60, cy: -268, rx: 12, ry: 18, fill: p.skin }, head);
+  el("ellipse", { cx: 0, cy: -272, rx: 62, ry: 68, fill: p.skin }, head);
+  const hc = p.hairColor;
+  if (p.hair === "short") el("path", { d: "M -64 -282 Q -66 -346 0 -346 Q 66 -346 64 -282 Q 40 -316 0 -314 Q -40 -316 -64 -282 Z", fill: hc }, head);
+  if (p.hair === "curly") [[-48, -318, 24], [-18, -336, 26], [16, -336, 26], [46, -318, 24], [-62, -290, 18], [62, -290, 18]].forEach(([cx, cy, r]) => el("circle", { cx, cy, r, fill: hc }, head));
+  if (p.hair === "long") { el("path", { d: "M -66 -270 Q -70 -350 0 -350 Q 70 -350 66 -270 L 70 -200 Q 50 -230 50 -290 Q 0 -320 -50 -290 Q -50 -230 -70 -200 Z", fill: hc }, head); }
+  if (p.hair === "bun") { el("path", { d: "M -64 -282 Q -66 -346 0 -346 Q 66 -346 64 -282 Q 40 -316 0 -314 Q -40 -316 -64 -282 Z", fill: hc }, head); el("circle", { cx: 0, cy: -352, r: 22, fill: hc }, head); }
+  if (p.beard) el("path", { d: "M -58 -258 Q -54 -192 0 -186 Q 54 -192 58 -258 Q 34 -232 0 -232 Q -34 -232 -58 -258 Z", fill: p.beard === true ? hc : p.beard }, head);
+  // eyes
+  const eyes = el("g", { id: `${id}-eyes` }, head);
+  el("ellipse", { cx: -24, cy: -280, rx: 16, ry: 19, fill: "#fff" }, eyes);
+  el("ellipse", { cx: 24, cy: -280, rx: 16, ry: 19, fill: "#fff" }, eyes);
+  const pu = el("g", { id: `${id}-pupils` }, eyes);
+  el("circle", { cx: -21, cy: -277, r: 8.5, fill: "#22140c" }, pu);
+  el("circle", { cx: 27, cy: -277, r: 8.5, fill: "#22140c" }, pu);
+  el("circle", { cx: -18, cy: -281, r: 3, fill: "#fff" }, pu);
+  el("circle", { cx: 30, cy: -281, r: 3, fill: "#fff" }, pu);
+  el("path", { id: `${id}-browL`, d: "M -42 -306 Q -24 -316 -8 -306", stroke: "#2a1a10", "stroke-width": 7, "stroke-linecap": "round", fill: "none" }, head);
+  el("path", { id: `${id}-browR`, d: "M 8 -306 Q 24 -316 42 -306", stroke: "#2a1a10", "stroke-width": 7, "stroke-linecap": "round", fill: "none" }, head);
+  el("ellipse", { cx: 2, cy: -254, rx: 13, ry: 11, fill: "rgba(160,60,40,.35)" }, head);
+  el("circle", { cx: -38, cy: -248, r: 11, fill: "#ff8a8a", opacity: 0.35 }, head);
+  el("circle", { cx: 40, cy: -248, r: 11, fill: "#ff8a8a", opacity: 0.35 }, head);
+  if (p.mustache) el("path", { d: "M -30 -238 Q -14 -252 0 -240 Q 14 -252 30 -238 Q 14 -230 0 -236 Q -14 -230 -30 -238 Z", fill: p.mustache === true ? hc : p.mustache }, head);
+  el("path", { id: `${id}-mSmile`, d: "M -18 -226 Q 0 -212 18 -226", stroke: "#6a1a18", "stroke-width": 6, "stroke-linecap": "round", fill: "none" }, head);
+  el("ellipse", { id: `${id}-mO`, cx: 0, cy: -222, rx: 11, ry: 14, fill: "#6a1a18", opacity: 0 }, head);
+  el("path", { id: `${id}-mFrown`, d: "M -18 -216 Q 0 -230 18 -216", stroke: "#6a1a18", "stroke-width": 6, "stroke-linecap": "round", fill: "none", opacity: 0 }, head);
+  el("path", { id: `${id}-mGrin`, d: "M -24 -232 Q 0 -232 24 -232 Q 20 -206 0 -204 Q -20 -206 -24 -232 Z", fill: "#6a1a18", opacity: 0 }, head);
+  // hats
+  if (p.hat === "baker") { el("path", { d: "M -50 -320 Q -70 -380 -30 -392 Q -10 -420 20 -398 Q 70 -396 52 -320 Z", fill: "#fffaf0" }, head); el("rect", { x: -54, y: -330, width: 108, height: 22, rx: 8, fill: "#f2ead8" }, head); }
+  if (p.hat === "laurel") [-1, 1].forEach((sd) => { for (let i = 0; i < 5; i++) el("ellipse", { cx: sd * (20 + i * 9), cy: -338 + i * 9, rx: 10, ry: 5, fill: "#5f9a3a", transform: `rotate(${sd * (20 + i * 12)} ${sd * (20 + i * 9)} ${-338 + i * 9})` }, head); });
+  if (p.hat === "helmet") { el("path", { d: "M -66 -286 Q -66 -360 0 -362 Q 66 -360 66 -286 Q 40 -300 0 -300 Q -40 -300 -66 -286 Z", fill: "#d9b048" }, head); el("path", { d: "M -50 -352 Q 0 -420 50 -352 Q 0 -380 -50 -352 Z", fill: "#c8262c" }, head); }
+  if (p.hat === "tricorne") el("path", { d: "M -90 -318 Q -40 -330 0 -380 Q 40 -330 90 -318 Q 40 -300 0 -310 Q -40 -300 -90 -318 Z", fill: "#1f1a2a" }, head);
+  if (p.hat === "tophat") { el("rect", { x: -44, y: -410, width: 88, height: 88, rx: 6, fill: "#1a1a22" }, head); el("rect", { x: -70, y: -330, width: 140, height: 14, rx: 7, fill: "#1a1a22" }, head); el("rect", { x: -44, y: -350, width: 88, height: 12, fill: "#7a1a2a" }, head); }
+  if (p.hat === "hardhat") { el("path", { d: "M -68 -296 Q -64 -364 0 -366 Q 64 -364 68 -296 Z", fill: "#ffc21a" }, head); el("rect", { x: -78, y: -302, width: 156, height: 12, rx: 6, fill: "#e8a800" }, head); }
+  if (p.hat === "scarf") el("path", { d: "M -70 -260 Q -74 -350 0 -352 Q 74 -350 70 -260 Q 60 -320 0 -322 Q -60 -320 -70 -260 Z", fill: "#3f7fbf" }, head);
+  return outer;
+}
+// mood(tl, id, m, t): face take with anticipation; m = happy | shock | sad | angry | grin | neutral
+function mood(tl, id, m, t) {
+  const mouths = { happy: "mSmile", neutral: "mSmile", shock: "mO", sad: "mFrown", angry: "mFrown", grin: "mGrin" };
+  ["mSmile", "mO", "mFrown", "mGrin"].forEach((k) => tl.set(`#${id}-${k}`, { opacity: k === mouths[m] ? 1 : 0 }, t));
+  const brow = { happy: [0, 0, 0], neutral: [0, 0, 0], grin: [-4, 0, 0], shock: [-16, 0, 0], sad: [4, -14, 14], angry: [6, 16, -16] }[m];
+  tl.to(`#${id}-browL`, { y: brow[0], rotation: brow[1], svgOrigin: "-24 -308", duration: 0.18, ease: "back.out(3)" }, t);
+  tl.to(`#${id}-browR`, { y: brow[0], rotation: brow[2], svgOrigin: "24 -308", duration: 0.18, ease: "back.out(3)" }, t);
+  const es = { shock: 1.3, happy: 1, neutral: 1, grin: 0.9, sad: 0.95, angry: 0.85 }[m];
+  tl.to(`#${id}-eyes`, { scale: es, svgOrigin: "0 -280", duration: 0.18, ease: "back.out(3)" }, t);
+  // squash-and-settle take on the head
+  tl.to(`#${id}-head`, { scaleY: 0.94, svgOrigin: "0 -200", duration: 0.08, ease: "power2.in" }, t - 0.08);
+  tl.to(`#${id}-head`, { scaleY: 1.04, duration: 0.14, ease: "back.out(3)" }, t);
+  tl.to(`#${id}-head`, { scaleY: 1, duration: 0.2, ease: "power2.out" }, t + 0.14);
+}
+// walk(tl, id, t0, t1, step): a little bob while moving
+function walk(tl, id, t0, t1, step) {
+  const n = Math.max(1, Math.floor((t1 - t0) / (step * 2)));
+  tl.fromTo(`#${id}`, { y: 0 }, { y: -10, duration: step, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1, immediateRender: false }, t0);
+}
+// Vesuvius: two-peaked mountain (Somma + cone); returns group
+function vesuvius(parent, id, o) {
+  const p = Object.assign({ x: 540, y: 1000, s: 1, fill: "#6f7f5a", shade: "#4f5f3f", snow: false }, o);
+  const g = el("g", { id, transform: `translate(${p.x} ${p.y}) scale(${p.s})` }, parent);
+  el("path", { d: "M -620 0 Q -420 -200 -250 -330 Q -170 -380 -120 -350 Q -60 -420 20 -440 Q 120 -420 200 -330 Q 380 -170 620 0 Z", fill: p.fill }, g);
+  el("path", { d: "M -120 -350 Q -60 -420 20 -440 Q 120 -420 200 -330 Q 120 -360 40 -300 Q -40 -330 -120 -350 Z", fill: p.shade, opacity: 0.6 }, g);
+  return g;
+}
+// a Roman house block with a terracotta roof
+function house(parent, x, y, w, h, wall, roof) {
+  const g = el("g", { transform: `translate(${x} ${y})` }, parent);
+  el("rect", { x: -w / 2, y: -h, width: w, height: h, fill: wall }, g);
+  el("path", { d: `M ${-w / 2 - 8} ${-h} L 0 ${-h - w * 0.28} L ${w / 2 + 8} ${-h} Z`, fill: roof }, g);
+  el("rect", { x: -w * 0.12, y: -h * 0.55, width: w * 0.24, height: h * 0.55, fill: "#5a3418" }, g);
+  return g;
+}
+// a fluted column
+function column(parent, x, y, h, fill) {
+  const g = el("g", { transform: `translate(${x} ${y})` }, parent);
+  el("rect", { x: -20, y: -h, width: 40, height: h, fill }, g);
+  el("rect", { x: -28, y: -h - 14, width: 56, height: 16, rx: 4, fill }, g);
+  el("rect", { x: -26, y: -10, width: 52, height: 12, rx: 3, fill }, g);
+  el("path", { d: `M -8 ${-h + 6} V -14 M 8 ${-h + 6} V -14`, stroke: "rgba(0,0,0,.12)", "stroke-width": 4 }, g);
+  return g;
+}
+// puffy cloud made of circles
+function puff(parent, id, cx, cy, r, fill, n, seed) {
+  const g = el("g", { id }, parent);
+  const R = rng(seed);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    el("circle", { cx: cx + Math.cos(a) * r * 0.6 * (0.7 + R() * 0.5), cy: cy + Math.sin(a) * r * 0.35, r: r * (0.45 + R() * 0.3), fill }, g);
+  }
+  el("circle", { cx, cy, r: r * 0.7, fill }, g);
+  return g;
+}
+
+    const D = 9.17; const V0 = 0.2; const VEND = 8.72;
+    const W = {"o": 0.2, "jovem": 0.385, "plinio": 0.735, "assistiu": 1.085, "de": 1.6, "longe": 1.785, "e": 2.135, "escreveu": 2.32, "o_2": 2.835, "primeiro": 3.02, "relato": 3.535, "de_2": 4.05, "uma": 4.235, "erupcao": 4.585, "o_3": 5.36, "tio": 5.545, "dele": 5.73, "foi": 6.08, "ajudar": 6.265, "de_3": 6.78, "barco": 6.965, "e_2": 7.575, "nunca": 7.76, "voltou": 8.11, "ojovem": 0.2, "jovemplinio": 0.385, "plinioassistiu": 0.735, "assistiude": 1.085, "delonge": 1.6, "longee": 1.785, "eescreveu": 2.135, "escreveuo": 2.32, "oprimeiro": 2.835, "primeirorelato": 3.02, "relatode": 3.535, "deuma": 4.05, "umaerupcao": 4.235, "erupcaoo": 4.585, "otio": 5.36, "tiodele": 5.545, "delefoi": 5.73, "foiajudar": 6.08, "ajudarde": 6.265, "debarco": 6.78, "barcoe": 6.965, "enunca": 7.575, "nuncavoltou": 7.76};
+    const WE = {"o": 0.365, "jovem": 0.715, "plinio": 1.065, "assistiu": 1.58, "de": 1.765, "longe": 2.115, "e": 2.3, "escreveu": 2.815, "o_2": 3.0, "primeiro": 3.515, "relato": 4.03, "de_2": 4.215, "uma": 4.565, "erupcao": 5.08, "o_3": 5.525, "tio": 5.71, "dele": 6.06, "foi": 6.245, "ajudar": 6.76, "de_3": 6.945, "barco": 7.295, "e_2": 7.74, "nunca": 8.09, "voltou": 8.44, "ojovem": 0.715, "jovemplinio": 1.065, "plinioassistiu": 1.58, "assistiude": 1.765, "delonge": 2.115, "longee": 2.3, "eescreveu": 2.815, "escreveuo": 3.0, "oprimeiro": 3.515, "primeirorelato": 4.03, "relatode": 4.215, "deuma": 4.565, "umaerupcao": 5.08, "erupcaoo": 5.525, "otio": 5.71, "tiodele": 6.06, "delefoi": 6.245, "foiajudar": 6.76, "ajudarde": 6.945, "debarco": 7.295, "barcoe": 7.74, "enunca": 8.09, "nuncavoltou": 8.44};
+    person(document.getElementById("s5-pliny"), "s5-young", { x: 260, y: 1300, s: 1.05, outfit: "#fbf8f0", trim: "#6b2a7a", hair: "curly", hairColor: "#3a2414", skin: "#efc29a" });
+    const sty = el("g", { id: "s5-stylus" }, document.getElementById("s5-young-armR"));
+    el("rect", { x: 70, y: -150, width: 8, height: 60, rx: 4, fill: "#5a3418", transform: "rotate(30 74 -120)" }, sty);
+    person(document.getElementById("s5-uncleWrap"), "s5-uncle", { x: 820, y: 1420, s: 1.15, outfit: "#c8262c", trim: "#d9b048", hair: "short", hairColor: "#8a7a6a", beard: "#8a7a6a", skin: "#e8b48a", flip: true });
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-cam", { scale: 1.12, x: 30, transformOrigin: "540px 1100px" }, { scale: 1.0, x: 0, duration: W.escreveu, ease: "sine.out" }, 0);
+    // young Pliny watches the cloud
+    tl.fromTo("#s5-young-pupils", { x: 0 }, { x: 12, y: -8, duration: 0.3, ease: "power2.out" }, W.assistiu);
+    mood(tl, "s5-young", "shock", W.assistiu + 0.1);
+    tl.fromTo("#s5-pine", { scale: 0.9, svgOrigin: "870 420" }, { scale: 1.08, duration: D, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s5-flame", { scaleY: 1, svgOrigin: "434 1124" }, { scaleY: 1.25, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 29 }, 0);
+    // he writes it all down
+    tl.to("#s5-young-pupils", { x: -6, y: 10, duration: 0.2, ease: "power2.out" }, W.escreveu - 0.1);
+    mood(tl, "s5-young", "neutral", W.escreveu);
+    tl.fromTo("#s5-young-armR", { rotation: 0, svgOrigin: "56 -192" }, { rotation: -14, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 11 }, W.escreveu);
+    tl.fromTo("#s5-ink", { strokeDasharray: 900, strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: 1.4, ease: "none" }, W.escreveu);
+    // the first written account of an eruption
+    tl.fromTo("#s5-insert", { opacity: 0, scale: 0.3, svgOrigin: "540 770" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, W.primeiro - 0.1);
+    tl.fromTo("#s5-sketch", { strokeDasharray: 1400, strokeDashoffset: 1400 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, W.primeiro);
+    tl.to("#s5-insert", { opacity: 0, scale: 0.6, duration: 0.25, ease: "power2.in" }, W.tio - 0.3);
+    // the uncle sets out by boat
+    tl.fromTo("#s5-uncle", { x: -500 }, { x: 0, duration: 0.5, ease: "back.out(1.4)" }, W.tio - 0.15);
+    mood(tl, "s5-uncle", "grin", W.tio + 0.2);
+    tl.to("#s5-uncle-armR", { rotation: -150, svgOrigin: "56 -192", duration: 0.25, ease: "back.out(2)" }, W.dele);
+    tl.to("#s5-uncle-armR", { rotation: -120, duration: 0.15, ease: "sine.inOut", yoyo: true, repeat: 3 }, W.dele + 0.25);
+    tl.to("#s5-uncle", { x: -560, duration: 0.6, ease: "power2.in" }, W.ajudar);
+    tl.fromTo("#s5-oars", { rotation: -10, svgOrigin: "680 1214" }, { rotation: 10, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 15 }, W.ajudar);
+    tl.fromTo("#s5-galley", { x: 0, y: 0, scale: 1, svgOrigin: "690 1236" }, { x: 170, y: -200, scale: 0.28, duration: Math.max(1.2, W.nunca - W.ajudar + 0.3), ease: "power1.in" }, W.ajudar + 0.1);
+    mood(tl, "s5-young", "shock", W.barco);
+    // ...and never came back
+    tl.to("#s5-galley", { opacity: 0, duration: 0.5, ease: "power1.in" }, W.nunca);
+    tl.to("#s5-dim", { opacity: 0.45, duration: 0.8, ease: "power1.inOut" }, W.nunca);
+    tl.to("#s5-lampGlow", { opacity: 0.2, duration: 0.8 }, W.nunca);
+    mood(tl, "s5-young", "sad", W.voltou);
+    tl.to("#s5-young-head", { rotation: -8, svgOrigin: "0 -200", duration: 0.6, ease: "power2.out" }, W.voltou);
+    tl.to("#s5-cam", { scale: 1.12, x: 140, y: -60, duration: Math.max(0.5, D - W.nunca), ease: "sine.inOut" }, W.nunca);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

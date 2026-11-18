@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .fl { position: absolute; inset: 0; overflow: hidden; }
+    .flg { position: absolute; left: -460px; top: -40px; width: 2000px; height: 2000px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,236,190,.95) 22%, rgba(255,170,90,.55) 45%, rgba(255,120,60,0) 70%); }
+    .flr { position: absolute; left: 40px; top: 460px; width: 1000px; height: 1000px; border-radius: 50%; mix-blend-mode: screen;
+      background: conic-gradient(from 0deg, rgba(255,255,255,0) 0deg, rgba(255,240,200,.9) 8deg, rgba(255,255,255,0) 16deg, rgba(255,255,255,0) 45deg, rgba(255,240,200,.9) 53deg, rgba(255,255,255,0) 61deg, rgba(255,255,255,0) 90deg, rgba(255,240,200,.9) 98deg, rgba(255,255,255,0) 106deg, rgba(255,255,255,0) 135deg, rgba(255,240,200,.9) 143deg, rgba(255,255,255,0) 151deg, rgba(255,255,255,0) 180deg, rgba(255,240,200,.9) 188deg, rgba(255,255,255,0) 196deg, rgba(255,255,255,0) 225deg, rgba(255,240,200,.9) 233deg, rgba(255,255,255,0) 241deg, rgba(255,255,255,0) 270deg, rgba(255,240,200,.9) 278deg, rgba(255,255,255,0) 286deg, rgba(255,255,255,0) 315deg, rgba(255,240,200,.9) 323deg, rgba(255,255,255,0) 331deg); }
+  </style>
+  <div id="root" data-composition-id="fx" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="fx-0" class="fl clip" data-start="7.125" data-duration="0.75" data-track-index="0"><div id="fx-0-g" class="flg"></div><div id="fx-0-r" class="flr"></div></div>
+    <div id="fx-1" class="fl clip" data-start="14.370" data-duration="0.75" data-track-index="0"><div id="fx-1-g" class="flg"></div><div id="fx-1-r" class="flr"></div></div>
+    <div id="fx-2" class="fl clip" data-start="20.975" data-duration="0.75" data-track-index="0"><div id="fx-2-g" class="flg"></div><div id="fx-2-r" class="flr"></div></div>
+    <div id="fx-3" class="fl clip" data-start="29.695" data-duration="0.75" data-track-index="0"><div id="fx-3-g" class="flg"></div><div id="fx-3-r" class="flr"></div></div>
+    <div id="fx-4" class="fl clip" data-start="38.865" data-duration="0.75" data-track-index="0"><div id="fx-4-g" class="flg"></div><div id="fx-4-r" class="flr"></div></div>
+    <div id="fx-5" class="fl clip" data-start="47.425" data-duration="0.75" data-track-index="0"><div id="fx-5-g" class="flg"></div><div id="fx-5-r" class="flr"></div></div>
+    <div id="fx-6" class="fl clip" data-start="55.885" data-duration="0.75" data-track-index="0"><div id="fx-6-g" class="flg"></div><div id="fx-6-r" class="flr"></div></div>
+    <div id="fx-7" class="fl clip" data-start="65.265" data-duration="0.75" data-track-index="0"><div id="fx-7-g" class="flg"></div><div id="fx-7-r" class="flr"></div></div>
+    <div id="fx-8" class="fl clip" data-start="74.880" data-duration="0.75" data-track-index="0"><div id="fx-8-g" class="flg"></div><div id="fx-8-r" class="flr"></div></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#fx-0-g", {opacity:0, scale:0.2}, {opacity:1, scale:1.6, duration:0.3, ease:"power3.in"}, 7.125);
+  tl.to("#fx-0-g", {opacity:0, scale:2.4, duration:0.4, ease:"power2.out"}, 7.425);
+  tl.fromTo("#fx-0-r", {opacity:0, scale:0.1, rotation:0}, {opacity:1, scale:1.5, rotation:120, duration:0.3, ease:"power2.in"}, 7.125);
+  tl.to("#fx-0-r", {opacity:0, scale:3, rotation:200, duration:0.38, ease:"power2.out"}, 7.425);
+  tl.fromTo("#fx-1-g", {opacity:0, scale:0.2}, {opacity:1, scale:1.6, duration:0.3, ease:"power3.in"}, 14.370);
+  tl.to("#fx-1-g", {opacity:0, scale:2.4, duration:0.4, ease:"power2.out"}, 14.670);
+  tl.fromTo("#fx-1-r", {opacity:0, scale:0.1, rotation:0}, {opacity:1, scale:1.5, rotation:120, duration:0.3, ease:"power2.in"}, 14.370);
+  tl.to("#fx-1-r", {opacity:0, scale:3, rotation:200, duration:0.38, ease:"power2.out"}, 14.670);
+  tl.fromTo("#fx-2-g", {opacity:0, scale:0.2}, {opacity:1, scale:1.6, duration:0.3, ease:"power3.in"}, 20.975);
+  tl.to("#fx-2-g", {opacity:0, scale:2.4, duration:0.4, ease:"power2.out"}, 21.275);
+  tl.fromTo("#fx-2-r", {opacity:0, scale:0.1, rotation:0}, {opacity:1, scale:1.5, rotation:120, duration:0.3, ease:"power2.in"}, 20.975);
+  tl.to("#fx-2-r", {opacity:0, scale:3, rotation:200, duration:0.38, ease:"power2.out"}, 21.275);
+  tl.fromTo("#fx-3-g", {opacity:0, scale:0.2}, {opacity:1, scale:1.6, duration:0.3, ease:"power3.in"}, 29.695);
+  tl.to("#fx-3-g", {opacity:0, scale:2.4, duration:0.4, ease:"power2.out"}, 29.995);
+  tl.fromTo("#fx-3-r", {opacity:0, scale:0.1, rotation:0}, {opacity:1, scale:1.5, rotation:120, duration:0.3, ease:"power2.in"}, 29.695);
+  tl.to("#fx-3-r", {opacity:0, scale:3, rotation:200, duration:0.38, ease:"power2.out"}, 29.995);
+  tl.fromTo("#fx-4-g", {opacity:0, scale:0.2}, {opacity:1, scale:1.6, duration:0.3, ease:"power3.in"}, 38.865);
+  tl.to("#fx-4-g", {opacity:0, scale:2.4, duration:0.4, ease:"power2.out"}, 39.165);
+  tl.fromTo("#fx-4-r", {opacity:0, scale:0.1, rotation:0}, {opacity:1, scale:1.5, rotation:120, duration:0.3, ease:"power2.in"}, 38.865);
+  tl.to("#fx-4-r", {opacity:0, scale:3, rotation:200, duration:0.38, ease:"power2.out"}, 39.165);
+  tl.fromTo("#fx-5-g", {opacity:0, scale:0.2}, {opacity:1, scale:1.6, duration:0.3, ease:"power3.in"}, 47.425);
+  tl.to("#fx-5-g", {opacity:0, scale:2.4, duration:0.4, ease:"power2.out"}, 47.725);
+  tl.fromTo("#fx-5-r", {opacity:0, scale:0.1, rotation:0}, {opacity:1, scale:1.5, rotation:120, duration:0.3, ease:"power2.in"}, 47.425);
+  tl.to("#fx-5-r", {opacity:0, scale:3, rotation:200, duration:0.38, ease:"power2.out"}, 47.725);
+  tl.fromTo("#fx-6-g", {opacity:0, scale:0.2}, {opacity:1, scale:1.6, duration:0.3, ease:"power3.in"}, 55.885);
+  tl.to("#fx-6-g", {opacity:0, scale:2.4, duration:0.4, ease:"power2.out"}, 56.185);
+  tl.fromTo("#fx-6-r", {opacity:0, scale:0.1, rotation:0}, {opacity:1, scale:1.5, rotation:120, duration:0.3, ease:"power2.in"}, 55.885);
+  tl.to("#fx-6-r", {opacity:0, scale:3, rotation:200, duration:0.38, ease:"power2.out"}, 56.185);
+  tl.fromTo("#fx-7-g", {opacity:0, scale:0.2}, {opacity:1, scale:1.6, duration:0.3, ease:"power3.in"}, 65.265);
+  tl.to("#fx-7-g", {opacity:0, scale:2.4, duration:0.4, ease:"power2.out"}, 65.565);
+  tl.fromTo("#fx-7-r", {opacity:0, scale:0.1, rotation:0}, {opacity:1, scale:1.5, rotation:120, duration:0.3, ease:"power2.in"}, 65.265);
+  tl.to("#fx-7-r", {opacity:0, scale:3, rotation:200, duration:0.38, ease:"power2.out"}, 65.565);
+  tl.fromTo("#fx-8-g", {opacity:0, scale:0.2}, {opacity:1, scale:1.6, duration:0.3, ease:"power3.in"}, 74.880);
+  tl.to("#fx-8-g", {opacity:0, scale:2.4, duration:0.4, ease:"power2.out"}, 75.180);
+  tl.fromTo("#fx-8-r", {opacity:0, scale:0.1, rotation:0}, {opacity:1, scale:1.5, rotation:120, duration:0.3, ease:"power2.in"}, 74.880);
+  tl.to("#fx-8-r", {opacity:0, scale:3, rotation:200, duration:0.38, ease:"power2.out"}, 75.180);
+  window.__timelines["fx"] = tl;
+  </script>
+</template>

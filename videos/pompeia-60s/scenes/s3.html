@@ -1,0 +1,107 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #8fd0f2; }
+    #s3-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #s3-cam svg { position: absolute; left: 0; top: 0; overflow: visible; }
+    #s3-red { position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, rgba(255,80,30,0) 30%, rgba(200,30,10,.55) 100%); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="s3-cam">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="s3-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4aa0e0" />
+            <stop offset="0.5" stop-color="#b8e4f8" />
+            <stop offset="0.7" stop-color="#fff0c8" />
+          </linearGradient>
+          <linearGradient id="s3-slope" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a9a5a" />
+            <stop offset="1" stop-color="#4f7a3a" />
+          </linearGradient>
+          <radialGradient id="s3-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#fff2b0" />
+            <stop offset="0.4" stop-color="#ff7a2a" />
+            <stop offset="1" stop-color="#ff3a1a" stop-opacity="0" />
+          </radialGradient>
+          <g id="s3-grape">
+            <circle cx="0" cy="0" r="9" fill="#6a2a8a" /><circle cx="14" cy="2" r="9" fill="#7a3a9a" /><circle cx="7" cy="14" r="9" fill="#5a1a7a" />
+            <circle cx="-7" cy="13" r="9" fill="#6a2a8a" /><circle cx="2" cy="26" r="9" fill="#7a3a9a" /><path d="M 4 -8 q 6 -14 16 -12" stroke="#3f7a2a" stroke-width="4" fill="none" />
+          </g>
+        </defs>
+        <rect x="-400" y="-600" width="1880" height="2000" fill="url(#s3-sky)" />
+        <g fill="#ffffff" opacity="0.9"><ellipse cx="200" cy="300" rx="130" ry="32" /><ellipse cx="900" cy="250" rx="120" ry="30" /></g>
+        <!-- the mountain, big -->
+        <rect x="-500" y="1400" width="2100" height="1400" fill="#4f7a3a" />
+        <path d="M -500 1500 Q -200 1100 120 760 Q 260 600 360 560 Q 450 470 560 450 Q 690 470 780 580 Q 980 820 1600 1500 Z" fill="url(#s3-slope)" />
+        <path d="M 360 560 Q 450 470 560 450 Q 690 470 780 580 Q 640 540 560 560 Q 460 540 360 560 Z" fill="#5f7a4a" />
+        <g id="s3-summit">
+          <circle id="s3-glowC" cx="560" cy="520" r="160" fill="url(#s3-glow)" opacity="0" />
+          <path id="s3-crack" d="M 470 540 L 520 500 L 540 530 L 590 480 L 610 520 L 660 500" stroke="#ff5a1a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0" />
+          <g id="s3-wisp" fill="#e8e4e0" opacity="0"><circle cx="560" cy="430" r="30" /><circle cx="590" cy="380" r="40" /><circle cx="550" cy="320" r="50" /></g>
+        </g>
+        <!-- vineyard rows -->
+        <g id="s3-vines"></g>
+        <!-- grape-stomping vat -->
+        <g id="s3-vat">
+          <ellipse cx="820" cy="1300" rx="150" ry="40" fill="#7a4a22" />
+          <rect x="670" y="1180" width="300" height="120" fill="#8a5a2a" />
+          <ellipse cx="820" cy="1180" rx="150" ry="36" fill="#6a2a8a" />
+          <g stroke="#5a3418" stroke-width="8"><path d="M 670 1220 H 970 M 670 1270 H 970" /></g>
+        </g>
+        <g id="s3-people"></g>
+        <g id="s3-notes" fill="#3a2a5a" font-family="Archivo Black, sans-serif" font-size="56"><text x="300" y="900">♪</text><text x="360" y="850">♫</text></g>
+        <g id="s3-pebbles" fill="#6a5a4a"><circle cx="420" cy="760" r="10" /><circle cx="700" cy="720" r="8" /><circle cx="600" cy="800" r="12" /><circle cx="250" cy="880" r="9" /></g>
+      </svg>
+    </div>
+    <div id="s3-red"></div>
+  </div>
+  <script>
+    /*@@SHARED@@*/
+    /*@@WORDS@@*/
+    const V = document.getElementById("s3-vines");
+    for (let r = 0; r < 7; r++) {
+      const y = 760 + r * 80, x0 = 260 - r * 90, x1 = 860 + r * 90;
+      el("path", { d: `M ${x0} ${y} Q 560 ${y - 30} ${x1} ${y}`, stroke: "#2f6a24", "stroke-width": 16, "stroke-linecap": "round", fill: "none" }, V);
+      for (let x = x0 + 40; x < x1 - 20; x += 110) el("use", { href: "#s3-grape", x, y: y - 10 + ((x * 7) % 3) * 4 }, V);
+    }
+    const PP = document.getElementById("s3-people");
+    person(PP, "s3-farmer", { x: 360, y: 1260, s: 1.1, outfit: "#c8742c", trim: "#5a3418", hat: "scarf", hairColor: "#2a1a10", skin: "#d9a074", mustache: true });
+    const basket = el("g", { id: "s3-basket" }, document.getElementById("s3-farmer-armR"));
+    el("path", { d: "M 40 -120 h 110 l -14 80 h -82 Z", fill: "#b8862e" }, basket);
+    el("use", { href: "#s3-grape", x: 70, y: -140 }, basket); el("use", { href: "#s3-grape", x: 110, y: -140 }, basket);
+    person(PP, "s3-stomper", { x: 820, y: 1190, s: 0.7, outfit: "#f4efe2", trim: "#6a2a8a", hair: "curly", hairColor: "#1a1010", skin: "#8a5a3a" });
+    const bigGrape = el("g", { id: "s3-bigGrape" }, document.getElementById("s3-farmer-armL"));
+    el("use", { href: "#s3-grape", x: -90, y: -150, transform: "scale(1)" }, bigGrape);
+
+    const tl = gsap.timeline({ paused: true });
+    // camera: the vineyard, then up the mountain, then the summit
+    tl.fromTo("#s3-cam", { scale: 1.25, x: 540 - 1.25 * 480, y: 1060 - 1.25 * 1080, transformOrigin: "0px 0px" }, { scale: 1.12, x: 540 - 1.12 * 520, y: 1060 - 1.12 * 1040, duration: W.montanha, ease: "sine.inOut" }, 0);
+    tl.to("#s3-cam", { scale: 1.0, x: 0, y: 140, duration: Math.max(0.6, W.vulcao - W.montanha - 0.3), ease: "power2.inOut" }, W.montanha);
+    tl.to("#s3-cam", { scale: 1.9, x: 540 - 1.9 * 560, y: 760 - 1.9 * 520, duration: 0.45, ease: "expo.out" }, W.vulcao - 0.05);
+    // happy harvest
+    walk(tl, "s3-stomper", 0, W.ninguem, 0.16);
+    tl.fromTo("#s3-notes", { y: 0, opacity: 0 }, { y: -80, opacity: 1, duration: 0.8, ease: "power1.out", repeat: 2 }, 0.1);
+    mood(tl, "s3-farmer", "happy", 0.2);
+    tl.fromTo("#s3-farmer-armL", { rotation: 0, svgOrigin: "-56 -192" }, { rotation: 70, duration: 0.3, ease: "back.out(2)" }, W.uva - 0.1);
+    tl.fromTo("#s3-bigGrape", { scale: 1, svgOrigin: "-90 -150" }, { scale: 2.2, duration: 0.3, ease: "back.out(3)" }, W.uva);
+    tl.to("#s3-bigGrape", { scale: 1, duration: 0.3, ease: "power2.in" }, W.uva + 0.6);
+    tl.to("#s3-farmer-armL", { rotation: 0, duration: 0.3, ease: "power2.inOut" }, W.uva + 0.7);
+    mood(tl, "s3-farmer", "grin", W.uva + 0.1);
+    // nobody suspected... a little rumble, a wisp
+    tl.to("#s3-notes", { opacity: 0, duration: 0.2 }, W.ninguem);
+    tl.fromTo("#s3-wisp", { opacity: 0, y: 30 }, { opacity: 0.8, y: -40, duration: 1.2, ease: "power1.out" }, W.ninguem);
+    tl.to("#s3-farmer-pupils", { x: -10, duration: 0.2, ease: "power2.out" }, W.desconfiava);
+    tl.to("#s3-farmer-pupils", { x: 10, duration: 0.25, ease: "power2.inOut" }, W.desconfiava + 0.4);
+    tl.to("#s3-farmer-pupils", { x: 0, y: -10, duration: 0.2, ease: "power2.out" }, W.ela);
+    tl.fromTo("#s3-pebbles", { y: 0 }, { y: -18, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 5 }, W.ela);
+    // ...it was a volcano
+    tl.fromTo("#s3-crack", { opacity: 0, strokeDasharray: 400, strokeDashoffset: 400 }, { opacity: 1, strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, W.vulcao);
+    tl.fromTo("#s3-glowC", { opacity: 0, scale: 0.4, svgOrigin: "560 520" }, { opacity: 1, scale: 1.2, duration: 0.4, ease: "expo.out" }, W.vulcao);
+    tl.to("#s3-wisp", { scale: 1.6, y: -120, svgOrigin: "560 430", opacity: 1, duration: 0.8, ease: "power2.out" }, W.vulcao);
+    tl.fromTo("#s3-red", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, W.vulcao);
+    mood(tl, "s3-farmer", "shock", W.vulcao + 0.05);
+    [0, 1, 2, 3].forEach((i) => tl.to("#s3-cam > svg", { x: i % 2 ? 10 : -10, duration: 0.05, ease: "none" }, W.vulcao + i * 0.05));
+    tl.to("#s3-cam > svg", { x: 0, duration: 0.05 }, W.vulcao + 0.2);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>
