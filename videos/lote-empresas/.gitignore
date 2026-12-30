@@ -1,0 +1,5 @@
+# Lista real de empresas e vídeos gerados: não vão para o repositório
+lista.json
+renders/
+snapshots/
+.hyperframes/
