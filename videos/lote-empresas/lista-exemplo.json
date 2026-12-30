@@ -1,9 +1,9 @@
 [
-  { "nome": "Padaria Pão Fictício", "cidade": "Vila Exemplo", "ramo": "padaria" },
-  { "nome": "Oficina Modelo Imaginário", "cidade": "Cidade Inventada", "ramo": "oficina mecânica" },
+  { "nome": "Padaria Pão Fictício", "cidade": "Vila Exemplo", "ramo": "Padaria" },
+  { "nome": "Oficina Modelo Imaginário", "cidade": "Cidade Inventada", "ramo": "Oficina mecânica" },
   {
     "nome": "Salão de Beleza Flor de Exemplo",
     "cidade": "São José do Faz de Conta",
-    "ramo": "salão de beleza"
+    "ramo": "Salão de beleza"
   }
 ]

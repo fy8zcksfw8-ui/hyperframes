@@ -1,11 +1,8 @@
 {
   "name": "lote-empresas",
   "private": true,
-  "type": "module",
   "scripts": {
-    "dev": "npx --yes hyperframes@0.9.64 preview",
-    "check": "npx --yes hyperframes@0.9.64 check",
-    "render": "npx --yes hyperframes@0.9.64 render --batch lista.json --strict-variables --output \"renders/{nome} - {cidade}.mp4\"",
-    "render:exemplo": "npx --yes hyperframes@0.9.64 render --batch lista-exemplo.json --strict-variables --output \"renders/exemplo/{nome} - {cidade}.mp4\""
+    "render": "npx --yes hyperframes@0.10.82 render ../modelo-site-novo --batch lista.json --strict-variables --output \"renders/{nome} - {cidade}.mp4\"",
+    "render:exemplo": "npx --yes hyperframes@0.10.82 render ../modelo-site-novo --batch lista-exemplo.json --strict-variables --output \"renders/exemplo/{nome} - {cidade}.mp4\""
   }
 }
