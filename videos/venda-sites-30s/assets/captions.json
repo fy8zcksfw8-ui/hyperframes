@@ -1,0 +1,680 @@
+[
+ {
+  "start": 0.19,
+  "end": 1.34,
+  "words": [
+   {
+    "id": "w0",
+    "text": "Seu",
+    "start": 0.25,
+    "end": 0.48,
+    "key": false
+   },
+   {
+    "id": "w1",
+    "text": "cliente",
+    "start": 0.48,
+    "end": 0.96,
+    "key": false
+   },
+   {
+    "id": "w2",
+    "text": "procura",
+    "start": 0.96,
+    "end": 1.42,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 1.36,
+  "end": 2.1,
+  "words": [
+   {
+    "id": "w3",
+    "text": "no",
+    "start": 1.42,
+    "end": 1.56,
+    "key": false
+   },
+   {
+    "id": "w4",
+    "text": "Google",
+    "start": 1.56,
+    "end": 1.8,
+    "key": true
+   },
+   {
+    "id": "w5",
+    "text": "antes",
+    "start": 1.8,
+    "end": 2.18,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 2.12,
+  "end": 2.7,
+  "words": [
+   {
+    "id": "w6",
+    "text": "de",
+    "start": 2.18,
+    "end": 2.38,
+    "key": false
+   },
+   {
+    "id": "w7",
+    "text": "comprar.",
+    "start": 2.38,
+    "end": 2.78,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 2.72,
+  "end": 3.2,
+  "words": [
+   {
+    "id": "w8",
+    "text": "E",
+    "start": 2.78,
+    "end": 3.2,
+    "key": false
+   },
+   {
+    "id": "w9",
+    "text": "o",
+    "start": 3.2,
+    "end": 3.28,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 3.22,
+  "end": 3.76,
+  "words": [
+   {
+    "id": "w10",
+    "text": "que",
+    "start": 3.28,
+    "end": 3.36,
+    "key": false
+   },
+   {
+    "id": "w11",
+    "text": "ele",
+    "start": 3.36,
+    "end": 3.46,
+    "key": false
+   },
+   {
+    "id": "w12",
+    "text": "encontra",
+    "start": 3.46,
+    "end": 3.84,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 3.78,
+  "end": 4.95,
+  "words": [
+   {
+    "id": "w13",
+    "text": "da",
+    "start": 3.84,
+    "end": 4.04,
+    "key": false
+   },
+   {
+    "id": "w14",
+    "text": "sua",
+    "start": 4.04,
+    "end": 4.2,
+    "key": false
+   },
+   {
+    "id": "w15",
+    "text": "empresa?",
+    "start": 4.2,
+    "end": 4.7,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 5.269,
+  "end": 6.02,
+  "words": [
+   {
+    "id": "w16",
+    "text": "Se",
+    "start": 5.329,
+    "end": 5.52,
+    "key": false
+   },
+   {
+    "id": "w17",
+    "text": "não",
+    "start": 5.52,
+    "end": 5.66,
+    "key": false
+   },
+   {
+    "id": "w18",
+    "text": "encontra",
+    "start": 5.66,
+    "end": 6.1,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 6.04,
+  "end": 7.1,
+  "words": [
+   {
+    "id": "w19",
+    "text": "nada,",
+    "start": 6.1,
+    "end": 6.46,
+    "key": true
+   },
+   {
+    "id": "w20",
+    "text": "ele",
+    "start": 6.8,
+    "end": 6.86,
+    "key": false
+   },
+   {
+    "id": "w21",
+    "text": "chama",
+    "start": 6.86,
+    "end": 7.18,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 7.12,
+  "end": 8.27,
+  "words": [
+   {
+    "id": "w22",
+    "text": "o",
+    "start": 7.18,
+    "end": 7.36,
+    "key": false
+   },
+   {
+    "id": "w23",
+    "text": "concorrente.",
+    "start": 7.36,
+    "end": 8.02,
+    "key": true
+   }
+  ]
+ },
+ {
+  "start": 8.62,
+  "end": 9.2,
+  "words": [
+   {
+    "id": "w24",
+    "text": "A",
+    "start": 8.68,
+    "end": 8.74,
+    "key": false
+   },
+   {
+    "id": "w25",
+    "text": "gente",
+    "start": 8.74,
+    "end": 8.96,
+    "key": false
+   },
+   {
+    "id": "w26",
+    "text": "cria",
+    "start": 8.96,
+    "end": 9.28,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 9.22,
+  "end": 9.56,
+  "words": [
+   {
+    "id": "w27",
+    "text": "o",
+    "start": 9.28,
+    "end": 9.42,
+    "key": false
+   },
+   {
+    "id": "w28",
+    "text": "site",
+    "start": 9.42,
+    "end": 9.64,
+    "key": true
+   }
+  ]
+ },
+ {
+  "start": 9.58,
+  "end": 10.72,
+  "words": [
+   {
+    "id": "w29",
+    "text": "da",
+    "start": 9.64,
+    "end": 9.88,
+    "key": false
+   },
+   {
+    "id": "w30",
+    "text": "sua",
+    "start": 9.88,
+    "end": 10.04,
+    "key": false
+   },
+   {
+    "id": "w31",
+    "text": "empresa:",
+    "start": 10.04,
+    "end": 10.5,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 10.74,
+  "end": 11.54,
+  "words": [
+   {
+    "id": "w32",
+    "text": "bonito,",
+    "start": 10.8,
+    "end": 11.16,
+    "key": true
+   },
+   {
+    "id": "w33",
+    "text": "rápido",
+    "start": 11.34,
+    "end": 11.62,
+    "key": true
+   }
+  ]
+ },
+ {
+  "start": 11.56,
+  "end": 12.0,
+  "words": [
+   {
+    "id": "w34",
+    "text": "e",
+    "start": 11.62,
+    "end": 11.8,
+    "key": false
+   },
+   {
+    "id": "w35",
+    "text": "fácil",
+    "start": 11.8,
+    "end": 12.08,
+    "key": true
+   }
+  ]
+ },
+ {
+  "start": 12.02,
+  "end": 12.48,
+  "words": [
+   {
+    "id": "w36",
+    "text": "de",
+    "start": 12.08,
+    "end": 12.28,
+    "key": false
+   },
+   {
+    "id": "w37",
+    "text": "usar",
+    "start": 12.28,
+    "end": 12.56,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 12.5,
+  "end": 13.39,
+  "words": [
+   {
+    "id": "w38",
+    "text": "no",
+    "start": 12.56,
+    "end": 12.7,
+    "key": false
+   },
+   {
+    "id": "w39",
+    "text": "celular.",
+    "start": 12.7,
+    "end": 13.14,
+    "key": true
+   }
+  ]
+ },
+ {
+  "start": 13.67,
+  "end": 14.86,
+  "words": [
+   {
+    "id": "w40",
+    "text": "Com",
+    "start": 13.73,
+    "end": 13.94,
+    "key": false
+   },
+   {
+    "id": "w41",
+    "text": "seus",
+    "start": 13.94,
+    "end": 14.1,
+    "key": false
+   },
+   {
+    "id": "w42",
+    "text": "serviços,",
+    "start": 14.1,
+    "end": 14.72,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 14.88,
+  "end": 15.46,
+  "words": [
+   {
+    "id": "w43",
+    "text": "seu",
+    "start": 14.94,
+    "end": 15.0,
+    "key": false
+   },
+   {
+    "id": "w44",
+    "text": "endereço",
+    "start": 15.0,
+    "end": 15.54,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 15.48,
+  "end": 16.04,
+  "words": [
+   {
+    "id": "w45",
+    "text": "e",
+    "start": 15.54,
+    "end": 15.68,
+    "key": false
+   },
+   {
+    "id": "w46",
+    "text": "um",
+    "start": 15.68,
+    "end": 15.78,
+    "key": false
+   },
+   {
+    "id": "w47",
+    "text": "botão",
+    "start": 15.78,
+    "end": 16.12,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 16.06,
+  "end": 16.9,
+  "words": [
+   {
+    "id": "w48",
+    "text": "que",
+    "start": 16.12,
+    "end": 16.32,
+    "key": false
+   },
+   {
+    "id": "w49",
+    "text": "leva",
+    "start": 16.32,
+    "end": 16.5,
+    "key": false
+   },
+   {
+    "id": "w50",
+    "text": "direto",
+    "start": 16.5,
+    "end": 16.98,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 16.92,
+  "end": 17.91,
+  "words": [
+   {
+    "id": "w51",
+    "text": "pro",
+    "start": 16.98,
+    "end": 17.2,
+    "key": false
+   },
+   {
+    "id": "w52",
+    "text": "seu",
+    "start": 17.2,
+    "end": 17.3,
+    "key": false
+   },
+   {
+    "id": "w53",
+    "text": "WhatsApp.",
+    "start": 17.3,
+    "end": 17.66,
+    "key": true
+   }
+  ]
+ },
+ {
+  "start": 18.374,
+  "end": 18.98,
+  "words": [
+   {
+    "id": "w54",
+    "text": "Você",
+    "start": 18.434,
+    "end": 18.66,
+    "key": false
+   },
+   {
+    "id": "w55",
+    "text": "cuida",
+    "start": 18.66,
+    "end": 19.06,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 19.0,
+  "end": 19.96,
+  "words": [
+   {
+    "id": "w56",
+    "text": "do",
+    "start": 19.06,
+    "end": 19.18,
+    "key": false
+   },
+   {
+    "id": "w57",
+    "text": "seu",
+    "start": 19.18,
+    "end": 19.34,
+    "key": false
+   },
+   {
+    "id": "w58",
+    "text": "negócio.",
+    "start": 19.34,
+    "end": 19.74,
+    "key": true
+   }
+  ]
+ },
+ {
+  "start": 19.98,
+  "end": 20.54,
+  "words": [
+   {
+    "id": "w59",
+    "text": "Do",
+    "start": 20.04,
+    "end": 20.12,
+    "key": false
+   },
+   {
+    "id": "w60",
+    "text": "site,",
+    "start": 20.12,
+    "end": 20.4,
+    "key": true
+   }
+  ]
+ },
+ {
+  "start": 20.56,
+  "end": 21.51,
+  "words": [
+   {
+    "id": "w61",
+    "text": "cuidamos",
+    "start": 20.62,
+    "end": 20.94,
+    "key": false
+   },
+   {
+    "id": "w62",
+    "text": "nós.",
+    "start": 20.94,
+    "end": 21.26,
+    "key": true
+   }
+  ]
+ },
+ {
+  "start": 21.904,
+  "end": 22.86,
+  "words": [
+   {
+    "id": "w63",
+    "text": "Mande",
+    "start": 21.964,
+    "end": 22.2,
+    "key": false
+   },
+   {
+    "id": "w64",
+    "text": "uma",
+    "start": 22.2,
+    "end": 22.36,
+    "key": false
+   },
+   {
+    "id": "w65",
+    "text": "mensagem",
+    "start": 22.36,
+    "end": 22.94,
+    "key": true
+   }
+  ]
+ },
+ {
+  "start": 22.88,
+  "end": 23.3,
+  "words": [
+   {
+    "id": "w66",
+    "text": "e",
+    "start": 22.94,
+    "end": 23.12,
+    "key": false
+   },
+   {
+    "id": "w67",
+    "text": "peça",
+    "start": 23.12,
+    "end": 23.38,
+    "key": false
+   }
+  ]
+ },
+ {
+  "start": 23.32,
+  "end": 24.04,
+  "words": [
+   {
+    "id": "w68",
+    "text": "uma",
+    "start": 23.38,
+    "end": 23.52,
+    "key": false
+   },
+   {
+    "id": "w69",
+    "text": "proposta,",
+    "start": 23.52,
+    "end": 24.12,
+    "key": true
+   }
+  ]
+ },
+ {
+  "start": 24.06,
+  "end": 25.37,
+  "words": [
+   {
+    "id": "w70",
+    "text": "sem",
+    "start": 24.12,
+    "end": 24.4,
+    "key": false
+   },
+   {
+    "id": "w71",
+    "text": "compromisso.",
+    "start": 24.4,
+    "end": 25.12,
+    "key": false
+   }
+  ]
+ }
+]

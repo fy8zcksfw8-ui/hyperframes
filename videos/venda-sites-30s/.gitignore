@@ -1,0 +1,5 @@
+.scratch/
+.hyperframes/
+renders/
+__pycache__/
+assets/narracao.wav
