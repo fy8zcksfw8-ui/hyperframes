@@ -1,0 +1,314 @@
+<!doctype html>
+<!--
+  CÓPIA ADAPTADA para este vídeo (original: registry/components/multi-device-splay).
+  Mudanças: duração da montagem;
+  telas com capturas do site, arranjo para vídeo vertical,
+  celular já presente no início, sem flutuação e sem saída.
+
+  multi-device-splay: HyperFrames video primitive (ui-props / devices / reveal)
+
+  Concept: phone, tablet, and desktop product mockups begin as one centered
+  stack, then fan into a proud three-device arrangement. Each screen uses the
+  same accent while keeping a layout skeleton suited to its form factor.
+
+  Variables:
+    - accent (green | blue | violet, default "blue"): shared product color.
+
+  Envelope: a abertura em leque leva cerca de 1 s e o conjunto fica parado até
+  o fim da montagem; quem tira os aparelhos de cena é a câmera do index.html.
+
+  Mount contract: the runtime clones only this template. #root fills the host
+  box, establishes the cqw/cqh basis, has no data-width or data-height, and
+  registers one paused timeline under the hardcoded multi-device-splay id.
+-->
+<html
+  lang="en"
+  data-composition-id="multi-device-splay"
+  data-composition-duration="8.1"
+  data-composition-variables='[
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Shared accent color used by all three product screens.", "default": "blue", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] }
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Multi Device Splay</title>
+  </head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="multi-device-splay" data-duration="8.1" data-fps="30">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: visible;
+            container-type: size;
+            isolation: isolate;
+            pointer-events: none;
+          }
+
+          .mds-clip,
+          .mds-stage {
+            position: absolute;
+            inset: 0;
+          }
+
+          .mds-stage {
+            perspective: 120cqw;
+            perspective-origin: 50% 48%;
+          }
+
+          .mds-positioner {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform-style: preserve-3d;
+            will-change: transform, opacity;
+          }
+
+          .mds-positioner-desktop {
+            z-index: 1;
+          }
+
+          .mds-positioner-tablet {
+            z-index: 2;
+          }
+
+          .mds-positioner-phone {
+            z-index: 3;
+          }
+
+          .mds-device {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform: translate(-50%, -50%);
+            transform-origin: 50% 50%;
+          }
+
+          .mds-shell,
+          .mds-monitor {
+            background: linear-gradient(145deg, #3a3d45, #1b1d22 43%, #0f1115);
+            border: 0.12cqh solid rgba(255, 255, 255, 0.24);
+            box-shadow:
+              0 3cqh 6cqh rgba(74, 18, 6, 0.36),
+              inset 0 0.12cqh 0 rgba(255, 255, 255, 0.22),
+              inset 0 0 0 0.1cqh rgba(0, 0, 0, 0.52);
+          }
+
+          .mds-phone {
+            width: auto;
+            height: 52cqh;
+            aspect-ratio: 9 / 19;
+            padding: 0.75cqh;
+            border-radius: 4.1cqh;
+          }
+
+          .mds-tablet {
+            width: auto;
+            height: 50cqh;
+            aspect-ratio: 3 / 4;
+            padding: 0.82cqh;
+            border-radius: 3.5cqh;
+          }
+
+          .mds-desktop {
+            width: 86cqw;
+          }
+
+          .mds-monitor {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            padding: 0.7cqh;
+            border-radius: 2.1cqh;
+          }
+
+          .mds-stand-neck {
+            width: 13cqw;
+            height: 5cqh;
+            margin: -0.1cqh auto 0;
+            background: linear-gradient(90deg, #17191e, #3c3f47 48%, #121419);
+            clip-path: polygon(24% 0, 76% 0, 92% 100%, 8% 100%);
+          }
+
+          .mds-stand-foot {
+            width: 30cqw;
+            height: 1.4cqh;
+            margin: -0.05cqh auto 0;
+            border-radius: 1cqh 1cqh 0.45cqh 0.45cqh;
+            background: linear-gradient(180deg, #464952, #17191e);
+            box-shadow: 0 1.2cqh 2.3cqh rgba(0, 0, 0, 0.34);
+          }
+
+          .mds-screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            isolation: isolate;
+            background: #f4f7fb;
+            box-shadow: inset 0 0 0 0.1cqh rgba(15, 23, 42, 0.22);
+          }
+
+          .mds-phone .mds-screen {
+            border-radius: 3.45cqh;
+          }
+
+          .mds-tablet .mds-screen {
+            border-radius: 2.7cqh;
+          }
+
+          .mds-monitor .mds-screen {
+            border-radius: 1.42cqh;
+          }
+
+          .mds-island {
+            position: absolute;
+            z-index: 5;
+            left: 50%;
+            top: 1.1cqh;
+            width: 27%;
+            height: 1.15cqh;
+            border-radius: 2cqh;
+            background: #07080a;
+            transform: translateX(-50%);
+          }
+
+          .mds-camera {
+            position: absolute;
+            z-index: 5;
+            left: 50%;
+            top: 0.65cqh;
+            width: 0.55cqh;
+            height: 0.55cqh;
+            border-radius: 50%;
+            background: #0a0b0e;
+            transform: translateX(-50%);
+          }
+
+          .mds-pagina {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: auto;
+          }
+        </style>
+
+        <div
+          id="multi-device-splay-clip"
+          class="mds-clip">
+          <div class="mds-stage">
+            <div class="mds-positioner mds-positioner-desktop" data-device="desktop">
+              <div class="mds-device mds-desktop">
+                <div class="mds-monitor">
+                  <div class="mds-screen">
+                    <img class="mds-pagina" src="assets/site-computador.jpg" alt="" />
+                  </div>
+                </div>
+                <div class="mds-stand-neck"></div>
+                <div class="mds-stand-foot"></div>
+              </div>
+            </div>
+
+            <div class="mds-positioner mds-positioner-tablet" data-device="tablet">
+              <div class="mds-device mds-shell mds-tablet">
+                <div class="mds-screen">
+                  <span class="mds-camera"></span>
+                  <img class="mds-pagina" src="assets/site-tablet.jpg" alt="" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mds-positioner mds-positioner-phone" data-device="phone">
+              <div class="mds-device mds-shell mds-phone">
+                <div class="mds-screen">
+                  <span class="mds-island"></span>
+                  <img class="mds-pagina mds-pagina-celular" src="assets/site-celular.jpg" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+        <script>
+          (function () {
+            "use strict";
+
+            var root = document.getElementById("root");
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            var accentColors = {
+              green: "var(--brand, #22c55e)",
+              blue: "var(--accent, #3b82f6)",
+              violet: "var(--accent-2, #8b5cf6)",
+            };
+            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
+              ? vars.accent
+              : "blue";
+            root.style.setProperty("--mds-accent", accentColors[accent]);
+
+            var IN_BASE = 1.35;
+            var OUT_BASE = 0.55;
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4.5"));
+            var totalBase = IN_BASE + OUT_BASE;
+            var envelopeScale = duration < totalBase ? duration / totalBase : 1;
+
+            // y0 em % da imagem: a tela do celular começa onde a cena anterior parou.
+            var CELULAR_Y = -24.67;
+            var devices = [
+              { nome: "desktop", x: 0, y: -16, rotation: 0, scale0: 0.42 },
+              { nome: "tablet", x: 26, y: 17, rotation: 4, scale0: 0.8 },
+              { nome: "phone", x: -27, y: 19, rotation: -5, scale0: 1 },
+            ];
+
+            var CASCADE = 0.07 * envelopeScale;
+            var FAN_DURATION = 0.85 * envelopeScale;
+            var tl = gsap.timeline({ paused: true });
+
+            devices.forEach(function (device, index) {
+              var el = root.querySelector('[data-device="' + device.nome + '"]');
+              var at = (2 - index) * CASCADE;
+              tl.fromTo(
+                el,
+                { x: "0cqw", y: "0cqh", rotation: 0, scale: device.scale0 },
+                {
+                  x: device.x + "cqw",
+                  y: device.y + "cqh",
+                  rotation: device.rotation,
+                  scale: 1,
+                  duration: FAN_DURATION,
+                  ease: "back.out(1.25)",
+                },
+                at,
+              );
+              if (device.nome !== "phone") {
+                tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "none" }, at);
+              }
+            });
+            tl.fromTo(
+              root.querySelector(".mds-pagina-celular"),
+              { yPercent: CELULAR_Y },
+              { yPercent: 0, duration: 0.9, ease: "power3.inOut" },
+              0.25,
+            );
+            tl.set({}, {}, duration);
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["multi-device-splay"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

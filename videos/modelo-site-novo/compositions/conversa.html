@@ -1,0 +1,51 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage"; font-weight: 200 800; src: url("assets/fonts/bricolage.woff2") format("woff2"); }
+      @font-face { font-family: "Figtree"; font-weight: 300 900; src: url("assets/fonts/figtree.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; color: #1f0f0a; font-family: "Figtree", sans-serif; }
+    #painel { position: absolute; left: 50px; top: 476px; width: 980px; height: 1600px; border-radius: 44px 44px 0 0; background: #fff3ec; overflow: hidden; }
+    #topo { display: flex; align-items: center; gap: 24px; height: 138px; padding: 0 36px; background: #1f0f0a; color: #fff; }
+    #topo svg { width: 78px; height: 78px; flex: none; }
+    #topo b { display: block; font-size: 40px; line-height: 1.15; font-weight: 700; }
+    #topo p { font-size: 29px; line-height: 1.25; color: #f6cfc2; }
+    .balao { position: absolute; padding: 22px 34px; border-radius: 30px; font-size: 46px; line-height: 1.2; font-weight: 600; white-space: nowrap; }
+    #pergunta { right: 36px; top: 166px; background: #c8efcf; border-bottom-right-radius: 8px; }
+    #resposta { left: 36px; top: 300px; background: #fff; border-bottom-left-radius: 8px; transform-origin: 0 100%; }
+    #pontos { left: 36px; top: 300px; height: 99px; display: flex; gap: 14px; align-items: center; background: #fff; border-bottom-left-radius: 8px; }
+    #pontos i { width: 18px; height: 18px; border-radius: 50%; background: #b08e83; }
+    #campo { position: absolute; left: 36px; right: 36px; top: 1070px; height: 104px; border-radius: 52px; background: #fff; }
+    #dedo { position: absolute; left: 420px; top: 1130px; width: 104px; height: 104px; border-radius: 50%; background: rgba(31, 15, 10, 0.42); border: 5px solid #fff; }
+  </style>
+  <div id="root" data-composition-id="conversa" data-width="1080" data-height="1920">
+    <div id="painel">
+      <div id="topo">
+        <svg viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="39" fill="#ff6f52" /><path d="M20 34L24 21H54L58 34V36A6.3 6.3 0 0 1 45.400 36A6.300 6.300 0 0 1 32.700 36A6.300 6.300 0 0 1 20 36ZM24 45H54V57H24Z" fill="#fff" /><path d="M41 48H50V57H41Z" fill="#ff6f52" /></svg>
+        <div><b data-var-text="nome">Flor de Exemplo</b><p><span data-var-text="ramo">Floricultura</span> em <span data-var-text="cidade">Cidade Exemplo</span></p></div>
+      </div>
+      <div id="pergunta" class="balao">Oi! Vocês têm site?</div>
+      <div id="pontos" class="balao"><i></i><i></i><i></i></div>
+      <div id="resposta" class="balao">Temos, sim! Olha só:</div>
+      <div id="campo"></div>
+    </div>
+    <div id="dedo"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#pontos", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.5);
+      [0, 1, 2, 3, 4, 5].forEach((k) => {
+        tl.fromTo("#pontos i:nth-child(" + ((k % 3) + 1) + ")", { y: 0 }, { y: -12, duration: 0.12, ease: "sine.out", immediateRender: false }, 0.6 + k * 0.14);
+        tl.to("#pontos i:nth-child(" + ((k % 3) + 1) + ")", { y: 0, duration: 0.12, ease: "sine.in" }, 0.72 + k * 0.14);
+      });
+      tl.to("#pontos", { opacity: 0, duration: 0.06 }, 1.5);
+      tl.fromTo("#resposta", { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 1.5);
+      tl.fromTo("#resposta", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.5);
+      tl.fromTo("#dedo", { opacity: 0, x: 260, y: 260, scale: 1 }, { opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power3.out" }, 2.9);
+      tl.to("#dedo", { scale: 0.78, duration: 0.09, ease: "power2.in" }, 3.38);
+      tl.to("#dedo", { scale: 1, opacity: 0, duration: 0.16 }, 3.47);
+      tl.fromTo("#painel", { y: 0 }, { y: 1520, duration: 0.5, ease: "power3.in" }, 3.48);
+      window.__timelines["conversa"] = tl;
+    })();
+  </script>
+</template>

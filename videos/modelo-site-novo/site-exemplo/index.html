@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Flor de Exemplo (site de exemplo, empresa fictícia)</title>
+    <style>
+      @font-face { font-family: "Young Serif"; src: url("fontes/young-serif.woff2") format("woff2"); }
+      @font-face { font-family: "Figtree"; font-weight: 300 900; src: url("fontes/figtree.woff2") format("woff2"); }
+      :root { --verde: #143d2e; --folha: #2f6b4f; --rosa: #f4a9be; --petala: #fce9ee; --papel: #fffdfb; }
+      * { box-sizing: border-box; margin: 0; }
+      body { font: 400 18px/1.5 Figtree, sans-serif; color: var(--verde); background: var(--papel); }
+      a { color: inherit; text-decoration: none; }
+      .faixa { background: var(--rosa); text-align: center; font-weight: 600; font-size: 15px; padding: 8px 16px; }
+      header, section, footer { padding-inline: max(6vw, 24px); }
+      header { display: flex; align-items: center; gap: 36px; padding-block: 20px; background: var(--verde); color: #fff; }
+      .marca { display: flex; align-items: center; gap: 12px; font: 400 27px/1 "Young Serif", serif; margin-right: auto; }
+      .marca span { width: 42px; height: 42px; }
+      nav { display: flex; gap: 32px; font-weight: 500; }
+      .botao { display: inline-block; background: var(--rosa); color: var(--verde); font-weight: 700; border-radius: 12px; padding: 14px 24px; white-space: nowrap; }
+      .capa { background: var(--verde); color: #fff; display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; overflow: hidden; }
+      .capa h1 { font: 400 clamp(46px, 5.9vw, 88px)/1.03 "Young Serif", serif; letter-spacing: -0.015em; text-wrap: balance; }
+      .capa p { font-size: 22px; margin: 26px 0 34px; max-width: 30ch; color: #d8e8dd; }
+      .capa .buque { margin: -10px 0 -90px; }
+      .capa svg { display: block; width: 100%; max-height: 720px; }
+      .vitrine { padding-block: 84px; }
+      h2 { font: 400 46px/1.1 "Young Serif", serif; }
+      .grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-top: 40px; }
+      .item .foto { background: var(--petala); border-radius: 18px; padding: 22px 12px 0; overflow: hidden; }
+      .item:nth-child(2) .foto { background: #dcebdf; } .item:nth-child(3) .foto { background: #ffe3cf; } .item:nth-child(4) .foto { background: #fbeec9; }
+      .item svg { display: block; width: 100%; height: 300px; }
+      .item h3 { font-size: 22px; font-weight: 700; margin-top: 16px; }
+      .item p { font-size: 19px; margin-bottom: 14px; }
+      .item .botao { width: 100%; padding-inline: 8px; text-align: center; background: var(--verde); color: #fff; }
+      .entrega { background: var(--petala); padding-block: 72px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; }
+      .entrega h2 { font-size: 40px; } .entrega h3 { font-size: 21px; margin-bottom: 6px; }
+      footer { background: var(--verde); color: #d8e8dd; padding-block: 36px; font-size: 16px; }
+      @media (max-width: 900px) {
+        nav { display: none; }
+        .grade { grid-template-columns: 1fr 1fr; }
+        .entrega { grid-template-columns: 1fr; gap: 24px; }
+        .capa { grid-template-columns: 1fr 0.9fr; }
+        .capa p { font-size: 20px; }
+      }
+      @media (max-width: 560px) {
+        header { padding-block: 16px; }
+        header .botao { display: none; }
+        .faixa { font-size: 13px; padding: 44px 8px 7px; }
+        .capa { grid-template-columns: 1fr; padding-top: 22px; }
+        .capa h1 { font-size: 47px; }
+        .capa p { font-size: 18px; margin: 16px 0 22px; }
+        .capa .buque { margin: 6px 0 -70px; }
+        .capa svg { height: 430px; }
+        .vitrine { padding-block: 48px; }
+        h2 { font-size: 36px; }
+        .grade { grid-template-columns: 1fr; gap: 34px; margin-top: 24px; }
+        .item .botao { padding: 18px; font-size: 20px; }
+        .item h3 { font-size: 26px; } .item p { font-size: 22px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="faixa">Site de exemplo · empresa fictícia</div>
+    <header>
+      <a class="marca" href="#"><span data-flor="ipe" data-cor="amarelo"></span>Flor de Exemplo</a>
+      <nav><a href="#buques">Buquês</a><a href="#entrega">Entrega</a><a href="#entrega">Onde fica</a></nav>
+      <a class="botao" href="#buques">Pedir no WhatsApp</a>
+    </header>
+    <section class="capa">
+      <div>
+        <h1>Flores frescas para hoje</h1>
+        <p>Escolha o buquê, mande uma mensagem e receba em casa.</p>
+        <a class="botao" href="#buques">Ver os buquês</a>
+      </div>
+      <div class="buque" data-buque="jardim" data-alt="Buquê ilustrado com flores coloridas"></div>
+    </section>
+    <section class="vitrine" id="buques">
+      <h2>Buquês da semana</h2>
+      <div class="grade">
+        <article class="item"><div class="foto" data-buque="ipe"></div><h3>Buquê Ipê</h3><p>R$ 89</p><a class="botao" href="#">Pedir no WhatsApp</a></article>
+        <article class="item"><div class="foto" data-buque="branco"></div><h3>Buquê Sereno</h3><p>R$ 95</p><a class="botao" href="#">Pedir no WhatsApp</a></article>
+        <article class="item"><div class="foto" data-buque="vinho"></div><h3>Buquê Vinho</h3><p>R$ 110</p><a class="botao" href="#">Pedir no WhatsApp</a></article>
+        <article class="item"><div class="foto" data-buque="jardim"></div><h3>Buquê Jardim</h3><p>R$ 120</p><a class="botao" href="#">Pedir no WhatsApp</a></article>
+      </div>
+    </section>
+    <section class="entrega" id="entrega">
+      <h2>Entrega e retirada</h2>
+      <div><h3>Horário</h3><p>Segunda a sábado, das 8h às 18h</p></div>
+      <div><h3>Endereço</h3><p>Rua do Exemplo, 123, Bairro Modelo</p></div>
+    </section>
+    <footer>Flor de Exemplo. Empresa, preços e endereço fictícios, criados só para demonstração.</footer>
+    <script src="flores.js"></script>
+  </body>
+</html>

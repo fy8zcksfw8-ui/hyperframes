@@ -1,0 +1,92 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-variables='[
+    { "id": "nome", "type": "string", "label": "Nome da empresa", "default": "Flor de Exemplo", "maxLength": 34 },
+    { "id": "ramo", "type": "string", "label": "Ramo", "default": "Floricultura", "maxLength": 26 },
+    { "id": "cidade", "type": "string", "label": "Cidade", "default": "Cidade Exemplo", "maxLength": 26 },
+    { "id": "contato", "type": "string", "label": "Seu contato (vazio não aparece)", "default": "", "maxLength": 34 }
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Modelo: site novo para pequenas empresas</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Bricolage"; font-weight: 200 800; src: url("assets/fonts/bricolage.woff2") format("woff2"); }
+      @font-face { font-family: "Figtree"; font-weight: 300 900; src: url("assets/fonts/figtree.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #ff6f52; }
+      #root {
+        --bg: #f3e4dd; --fg: #1f0f0a; --muted: #6b4a40; --surface: #fffaf6; --border: #d9bdb1;
+        --brand: #1f0f0a; --accent: #1f0f0a; --accent-2: #1f0f0a;
+        --font-display: "Bricolage", sans-serif; --font-body: "Figtree", sans-serif; --font-mono: "Figtree", sans-serif;
+        position: relative; width: 1080px; height: 1920px; overflow: hidden;
+      }
+      #fundo { position: absolute; inset: 0; background: #ff6f52; }
+      .camera { position: absolute; transform-origin: 0 0; will-change: transform; }
+      .camera > div { position: absolute; inset: 0; container-type: size; }
+      #cam-navegador { left: 0; top: 0; width: 980px; height: 780px; z-index: 3; }
+      #cam-celular { left: 0; top: 0; width: 592px; height: 1250px; z-index: 3; --surface: #1f1613; --border: #6b5a53; --bg: #000; }
+      #cam-aparelhos { left: 0; top: 0; width: 1080px; height: 1100px; z-index: 3; }
+      #conversa { z-index: 2; }
+      #titulos { z-index: 4; }
+      #pedido { z-index: 5; }
+      #cta-area { position: absolute; left: 0; top: 168px; width: 1080px; height: 1000px; z-index: 5; }
+      #cta-area > div { position: absolute; inset: 0; container-type: size; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1080" data-height="1920" data-fps="30">
+      <div id="fundo"></div>
+
+      <div id="conversa" data-composition-id="conversa" data-composition-src="compositions/conversa.html" data-start="0" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <div id="cam-navegador" class="camera">
+        <div id="navegador" class="clip" data-composition-id="browser-device-stage" data-composition-src="compositions/components/browser-device-stage.html" data-variable-values='{"chrome":"browser","title":"flordeexemplo.example","imagem":"assets/site-computador.jpg","rolagem":"4.2,0.9,44.8"}' data-start="2.1" data-duration="7.5" data-track-index="1" data-track-kind="graphics" data-width="980" data-height="780"></div>
+      </div>
+
+      <div id="cam-celular" class="camera">
+        <div id="celular" class="clip" data-composition-id="browser-device-stage" data-composition-src="compositions/components/browser-device-stage.html" data-variable-values='{"chrome":"phone","imagem":"assets/site-celular.jpg","rolagem":"1.6,1.1,24.67","entrada":"nenhuma"}' data-start="9.1" data-duration="6.8" data-track-index="2" data-track-kind="graphics" data-width="592" data-height="1250"></div>
+      </div>
+
+      <div id="cam-aparelhos" class="camera">
+        <div id="aparelhos" class="clip" data-composition-id="multi-device-splay" data-composition-src="compositions/components/multi-device-splay.html" data-start="15.9" data-duration="8.1" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1100"></div>
+      </div>
+
+      <div id="titulos" data-composition-id="titulos" data-composition-src="compositions/titulos.html" data-start="0" data-duration="24" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <div id="pedido" data-composition-id="pedido" data-composition-src="compositions/pedido.html" data-start="11.8" data-duration="3.7" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <div id="cta-area">
+        <div id="chamada" class="clip" data-composition-id="cta-close" data-composition-src="compositions/components/cta-close.html" data-variable-values='{"action_line":"Vamos criar | o seu site?","button_label":"Me chame no WhatsApp"}' data-start="19.3" data-duration="4.7" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1000" data-hold></div>
+      </div>
+
+      <audio id="som-resposta" src="assets/sfx/pop.mp3" data-start="1.5" data-track-index="5" data-volume="0.7"></audio>
+      <audio id="som-toque" src="assets/sfx/click.mp3" data-start="3.4" data-track-index="5" data-volume="0.8"></audio>
+      <audio id="som-troca" src="assets/sfx/whoosh-short.mp3" data-start="9.1" data-track-index="5" data-volume="0.6"></audio>
+      <audio id="som-pedir" src="assets/sfx/click-soft.mp3" data-start="12.3" data-track-index="5" data-volume="1"></audio>
+      <audio id="som-mensagem" src="assets/sfx/notification.mp3" data-start="12.7" data-track-index="5" data-volume="0.8"></audio>
+      <audio id="som-botao" src="assets/sfx/pop.mp3" data-start="20.02" data-track-index="5" data-volume="0.7"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const nav = "#cam-navegador", cel = "#cam-celular", apa = "#cam-aparelhos";
+
+      // O cartão do link cresce até virar o navegador.
+      tl.fromTo(nav, { x: 86, y: 902, scale: 0.6 }, { x: 50, y: 490, scale: 1, duration: 0.7, ease: "power2.inOut" }, 3.5);
+      // Aproxima dos produtos junto com a rolagem.
+      tl.to(nav, { x: -34, scale: 1.6, duration: 0.95, ease: "power2.inOut" }, 6.5);
+      // Troca lateral: o navegador sai, o celular entra na mesma direção.
+      tl.to(nav, { x: -1750, duration: 0.42, ease: "power3.in" }, 9.1);
+      tl.fromTo(cel, { x: 1180, y: 510, scale: 1 }, { x: 244, duration: 0.6, ease: "power3.out" }, 9.4);
+      // O celular encolhe até o lugar em que abre o leque de aparelhos.
+      tl.to(cel, { x: 540 - 296 * 0.4576, y: 990 - 625 * 0.4576, scale: 0.4576, duration: 0.55, ease: "power2.inOut" }, 15.35);
+      tl.fromTo(apa, { x: 0, y: 440 }, { y: 1215, duration: 0.75, ease: "power2.inOut" }, 18.75);
+      tl.set({}, {}, 24);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

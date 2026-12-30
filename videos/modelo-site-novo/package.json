@@ -1,0 +1,9 @@
+{
+  "name": "modelo-site-novo",
+  "private": true,
+  "scripts": {
+    "site": "node scripts/capturar-site.cjs",
+    "check": "npx --yes hyperframes@0.10.82 check",
+    "render": "npx --yes hyperframes@0.10.82 render --quality delivery --output renders/modelo-site-novo.mp4"
+  }
+}

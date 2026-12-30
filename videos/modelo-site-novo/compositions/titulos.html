@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage"; font-weight: 200 800; src: url("assets/fonts/bricolage.woff2") format("woff2"); }
+      @font-face { font-family: "Figtree"; font-weight: 300 900; src: url("assets/fonts/figtree.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; color: #1f0f0a; font-family: "Bricolage", sans-serif; }
+    .titulo { position: absolute; left: 50px; top: 250px; width: 980px; font-size: 100px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; text-align: center; }
+    .titulo span { display: inline-block; }
+    #aviso-navegador, #aviso-final, #contato { position: absolute; left: 60px; width: 960px; text-align: center; font-family: "Figtree", sans-serif; }
+    #aviso-navegador { top: 1290px; font-size: 32px; line-height: 1.2; font-weight: 600; }
+    #aviso-final { top: 1124px; font-size: 32px; line-height: 1.2; font-weight: 600; }
+    #contato { top: 1000px; font-size: 54px; line-height: 1.2; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="titulos" data-width="1080" data-height="1920">
+    <h1 id="t1" class="titulo clip" data-start="0" data-duration="3.6" data-track-index="0"><span>Seu cliente</span><br /><span>pergunta:</span></h1>
+    <h2 id="t2" class="titulo clip" data-start="4" data-duration="2.5" data-track-index="0"><span>Um</span> <span>site</span> <span>com</span> <span>a</span> <span>cara</span><br /><span>do</span> <span>seu</span> <span>negócio</span></h2>
+    <h2 id="t3" class="titulo clip" data-start="6.6" data-duration="2.7" data-track-index="0"><span>Produtos e preços</span><br /><span>bem à vista</span></h2>
+    <h2 id="t4" class="titulo clip" data-start="9.55" data-duration="2.75" data-track-index="0"><span>Fácil de usar</span><br /><span>no celular</span></h2>
+    <h2 id="t5" class="titulo clip" data-start="12.45" data-duration="3" data-track-index="0"><span>E</span> <span>o</span> <span>pedido</span> <span>chega</span><br /><span>no</span> <span>seu</span> <span>WhatsApp</span></h2>
+    <h2 id="t6" class="titulo clip" data-start="16" data-duration="2.9" data-track-index="0"><span>Funciona em</span><br /><span>qualquer tela</span></h2>
+    <p id="aviso-navegador" class="clip" data-start="4.3" data-duration="2.3" data-track-index="1"><span>Site de exemplo, empresa fictícia</span></p>
+    <p id="contato" class="clip" data-start="20.4" data-duration="3.6" data-track-index="0"><span data-var-text="contato"></span></p>
+    <p id="aviso-final" class="clip" data-start="20.4" data-duration="3.6" data-track-index="1"><span>Site do vídeo: exemplo de empresa fictícia</span></p>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const palavras = (id, t) => tl.fromTo(id + " span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.07, ease: "power2.out" }, t);
+      const linhas = (id, t, x) => tl.fromTo(id + " span", { opacity: 0, x: x }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.09, ease: "expo.out" }, t);
+      const sai = (id, t) => tl.to(id + " span", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, t);
+      sai("#t1", 3.42);
+      palavras("#t2", 4.02);
+      sai("#t2", 6.32);
+      palavras("#t3", 6.62);
+      tl.to("#t3 span", { x: -1100, duration: 0.4, stagger: 0.03, ease: "power3.in" }, 8.86);
+      linhas("#t4", 9.57, 420);
+      sai("#t4", 12.12);
+      palavras("#t5", 12.47);
+      sai("#t5", 15.27);
+      tl.fromTo("#t6 span", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.08, ease: "power4.out" }, 16.02);
+      sai("#t6", 18.72);
+      tl.fromTo("#aviso-navegador span", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.32);
+      tl.to("#aviso-navegador span", { opacity: 0, duration: 0.15 }, 6.4);
+      tl.fromTo(["#contato span", "#aviso-final span"], { opacity: 0 }, { opacity: 1, duration: 0.25 }, 20.45);
+      tl.set({}, {}, 24);
+      window.__timelines["titulos"] = tl;
+    })();
+  </script>
+</template>
